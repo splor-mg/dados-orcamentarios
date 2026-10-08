@@ -27,6 +27,11 @@ dev = [
     'pytest-cov (>=7.0.0,<8.0.0)',
     'ruff (>=0.14.10,<0.15.0)'
 ]
+docs = [
+    'zensical (>=0.0.68,<0.0.69)',
+    'mkdocstrings-python (>=2.0.9,<3.0.0)',
+    'jinja2 (>=3.1.6,<4.0.0)'
+]
 
 [tool.repo-template]
 upstream = 'https://github.com/splor-mg/repo-template-etl.git'
@@ -58,6 +63,8 @@ pre_test = { cmd = 'task lint', help = 'Runs linters before running the tests.' 
 test = { cmd = 'pytest -s -x -vv', help = 'Runs unit tests.' }
 post_test = { cmd = 'coverage html', help = 'Generates a coverage report after the tests.' }
 build = { cmd = 'poetry run python src/prepare_datapackages.py extract', help = 'Builds datapackage.yaml and replaces the placeholders of sql/*.sql.' }
+serve = { cmd = 'zensical serve', help = 'Serves the documentation site locally.' }
+docs = { cmd = 'zensical build --clean', help = 'Builds the documentation site.' }
 bocache = { cmd = 'poetry run bo cache update', help = 'Create cache for bocli.' }
 pre_extract = { cmd = 'task build && task bocache', help = 'Necessary process before extract.' }
 extract = { cmd = 'poetry run dpetl $ETL_DESCRIPTOR extract --delay 5', help = 'Runs the ETL extract command.' }
