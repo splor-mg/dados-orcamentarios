@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   all:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     outputs:
       divergent_years: ${{ steps.etl.outputs.divergent_years }}
     steps:
@@ -74,7 +74,8 @@ jobs:
 
       - name: Configure git to use App token for private repos
         run: |
-          git config --global url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
+          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/.gitconfig" >> "$GITHUB_ENV"
+          git config --file "$RUNNER_TEMP/.gitconfig" url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
 
       - name: Setup Python
         id: setup-python
@@ -166,7 +167,7 @@ jobs:
     name: dados_siafi ${{ matrix.year }}
     needs: all
     if: needs.all.outputs.divergent_years != '[]'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -207,7 +208,8 @@ jobs:
 
       - name: Configure git to use App token for private repos
         run: |
-          git config --global url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
+          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/.gitconfig" >> "$GITHUB_ENV"
+          git config --file "$RUNNER_TEMP/.gitconfig" url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
 
       - name: Setup Python
         id: setup-python
