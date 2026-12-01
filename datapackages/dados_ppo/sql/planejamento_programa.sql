@@ -1,5 +1,3 @@
--- programa multissetorial: tem ação de UO diferente da UO do programa;
--- programa excluído considera todas as ações, os demais só as ações não excluídas
 WITH setor AS (
     SELECT
         tb_tab_acao_nova.cod_prg,
