@@ -1,7 +1,7 @@
 import argparse
 import os
 import re
-from frictionless import Package, Schema
+from frictionless import Field, Package, Schema
 from datetime import date
 from pathlib import Path
 
@@ -10,7 +10,7 @@ year_input = os.environ.get('YEAR')
 year = int(year_input) if year_input else today.year
 
 # Packages whose fields don't keep the join from fields.yaml
-REMOVE_JOIN = ('dados_aux_contratos', 'dados_classificadores', 'dados_ppo', 'dados_siad')
+REMOVE_JOIN = ('dados_aux_contratos', 'dados_classificadores', 'dados_ppo', 'dados_siad', 'dados_apoio_loa')
 
 
 def replace_placeholders(text, previous):
@@ -43,8 +43,14 @@ def apply_fields(package, fields, match_by, previous, remove_join):
                     missing.append(name)
                 continue
 
-            schema[index] = fields[name].to_copy(name=field.name)
-            schema[index].custom.update(custom)
+            base = fields[name].to_descriptor()
+            descriptor = field.to_descriptor()
+            if descriptor.get('type') == 'any':
+                descriptor.pop('type')
+            elif descriptor['type'] != base.get('type'):
+                base.pop('format', None)
+                base.pop('constraints', None)
+            schema[index] = Field.from_descriptor({**base, **descriptor})
 
             if 'join' in custom:
                 schema[index].custom['join'] = {**fields[name].custom.get('join', {}), **custom['join']}
