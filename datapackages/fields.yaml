@@ -387,6 +387,14 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: especificacao
+    type: string
+    title: Especificação
+    description: |
+      Especificação.
+    constraints:
+      maxLength: 500
+
   - name: estrategia_implementacao
     type: string
     title: Estratégia de Implementação
@@ -884,6 +892,14 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: legislacao
+    type: string
+    title: Legislação
+    description: |
+      Base legal.
+    constraints:
+      maxLength: 500
+
   - name: lei_aprovacao
     type: string
     title: Lei Aprovação Orçamento
@@ -1000,6 +1016,14 @@ fields:
       .
     constraints:
       maxLength: 500
+
+  - name: nivel
+    type: integer
+    title: Nível
+    description: |
+      Nível hierárquico.
+    constraints:
+      minimum: 0
 
   - name: num_contrato
     type: string
@@ -1170,6 +1194,15 @@ fields:
       Operador de registro da aprovação de cota no SIAFI-MG.
     constraints:
       pattern: '^[A-Z0-9]{7,8}$'
+
+  - name: ordem
+    type: integer
+    title: Ordem
+    description: |
+      Ordem de exibição.
+    constraints:
+      unique: true
+      minimum: 1
 
   - name: orgao_cod
     type: string
@@ -1520,6 +1553,22 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: servidor_cargo
+    type: string
+    title: Servidor - Cargo
+    description: |
+      Cargo do servidor.
+    constraints:
+      maxLength: 500
+
+  - name: servidor_nome
+    type: string
+    title: Servidor - Nome
+    description: |
+      Nome do servidor.
+    constraints:
+      maxLength: 500
+
   - name: setor
     type: string
     title: Programa - Setor
@@ -1567,6 +1616,22 @@ fields:
       .
     constraints:
       pattern: '^\d{1,4}$'
+
+  - name: tabela_volume1_desc
+    type: string
+    title: Tabela Volume 1 - Descrição
+    description: |
+      Descrição da tabela do Volume 1 da LOA.
+    constraints:
+      maxLength: 500
+
+  - name: tabela_volume1_nome
+    type: string
+    title: Tabela Volume 1 - Nome
+    description: |
+      Nome da tabela do Volume 1 da LOA.
+    constraints:
+      maxLength: 500
 
   - name: tipo_contrato_desc
     type: string
@@ -1936,6 +2001,30 @@ fields:
     constraints:
       minimum: 0
 
+  - name: vlr_despesa_ano1
+    type: number
+    title: Valor Despesa Ano de Referência + 1 (R$)
+    description: |
+      Valor, em reais, da despesa no ano de referência + 1.
+    constraints:
+      minimum: 0
+
+  - name: vlr_despesa_ano2
+    type: number
+    title: Valor Despesa Ano de Referência + 2 (R$)
+    description: |
+      Valor, em reais, da despesa no ano de referência + 2.
+    constraints:
+      minimum: 0
+
+  - name: vlr_despesa_ano3
+    type: number
+    title: Valor Despesa Ano de Referência + 3 (R$)
+    description: |
+      Valor, em reais, da despesa no ano de referência + 3.
+    constraints:
+      minimum: 0
+
   - name: vlr_despesa_liquidada_pagar
     type: number
     title: Valor Despesa Liquidada a Pagar
@@ -2143,6 +2232,33 @@ fields:
     description: |
       Valor pago, em reais, referente a valor inscrito processado, total ou parcial.
       Atenção: não considera os valores pagos de retenção/consignação.
+
+  - name: vlr_percentual_ano1
+    type: number
+    title: Percentual Despesa Ano de Referência + 1 (%)
+    description: |
+      Participação percentual da despesa no total no ano de referência + 1.
+    constraints:
+      minimum: 0
+      maximum: 100
+
+  - name: vlr_percentual_ano2
+    type: number
+    title: Percentual Despesa Ano de Referência + 2 (%)
+    description: |
+      Participação percentual da despesa no total no ano de referência + 2.
+    constraints:
+      minimum: 0
+      maximum: 100
+
+  - name: vlr_percentual_ano3
+    type: number
+    title: Percentual Despesa Ano de Referência + 3 (%)
+    description: |
+      Participação percentual da despesa no total no ano de referência + 3.
+    constraints:
+      minimum: 0
+      maximum: 100
 
   - name: vlr_previsto_adicional
     type: number
