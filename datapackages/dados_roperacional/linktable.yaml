@@ -1,0 +1,14 @@
+# Metadados do pacote gerado por `dpetl linktable --name dados_roperacional`.
+# Antes do linktable, `task pre_linktable` copia este arquivo para
+# datapackage.json; o dpetl preserva estas propriedades (como dpetl_load)
+# e acrescenta os resources (fact tables e linktable).
+name: dados_roperacional
+title: Relatório Operacional
+owner_org: secretaria-de-estado-de-planejamento-e-gestao-seplag
+dpetl_load:
+  owner: splor-mg
+  repo: dados-roperacional-{{year0}}
+  level: orgs
+  visibility: public
+  lfs:
+    url: https://datamart-giftless.h0ydxp.easypanel.host/{owner}/{repo}.git/info/lfs

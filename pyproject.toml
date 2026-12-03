@@ -63,6 +63,8 @@ bocache = { cmd = 'poetry run bo cache update', help = 'Create cache for bocli.'
 pre_extract = { cmd = 'task workflow && task build && task bocache', help = 'Necessary process before extract.' }
 extract = { cmd = 'poetry run dpetl $ETL_DESCRIPTOR extract --delay 5', help = 'Runs the ETL extract command.' }
 transform = { cmd = 'poetry run dpetl $ETL_DESCRIPTOR --no-validate transform', help = 'Runs the ETL transform command.' }
+pre_linktable = { cmd = 'poetry run python src/prepare_datapackages.py linktable', help = 'Builds datapackages/*/datapackage.json from linktable.yaml.' }
+linktable = { cmd = 'poetry run dpetl linktable --name dados_roperacional', help = 'Builds the dados_roperacional linktable from the transformed packages.' }
 pre_load = { cmd = 'poetry run python src/prepare_datapackages.py load', help = 'Applies common fields to datapackage.json.' }
 load = { cmd = 'poetry run dpetl --validate-before load', help = 'Runs the ETL load command.' }
 etl = { cmd = 'task extract && task transform && task load', help = 'Runs all ETL process.' }

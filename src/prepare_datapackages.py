@@ -1,9 +1,12 @@
 import argparse
+import json
 import os
 import re
-from frictionless import Package, Schema
 from datetime import date
 from pathlib import Path
+
+import yaml
+from frictionless import Package, Schema
 
 today = date.today()
 year_input = os.environ.get('YEAR')
@@ -11,6 +14,10 @@ year = int(year_input) if year_input else today.year
 
 # Packages whose fields don't keep the join from fields.yaml
 REMOVE_JOIN = ('dados_aux_contratos', 'dados_classificadores', 'dados_ppo', 'dados_siad')
+
+# Packages built by dpetl linktable: fields.yaml is not applied, since its
+# constraints (e.g. required) don't hold in the linktable
+SKIP_FIELDS = ('dados_roperacional',)
 
 
 def replace_placeholders(text, previous):
@@ -64,6 +71,9 @@ def apply_fields(package, fields, match_by, previous, remove_join):
 def build_descriptors(source, output_name, match_by, fields):
     """Build datapackages/*/<output_name> from datapackages/*/<source>."""
     for descriptor in Path('datapackages').glob(f'*/{source}'):
+        if descriptor.parent.name in SKIP_FIELDS:
+            continue
+
         previous = year <= today.year - 5 and descriptor.parent.name == 'dados_siafi'
         remove_join = descriptor.parent.name in REMOVE_JOIN
         package = Package(descriptor)
@@ -91,10 +101,28 @@ def pre_load(fields):
     build_descriptors('datapackage.json', 'datapackage.json', 'name', fields)
 
 
+def pre_linktable():
+    """
+    Build datapackages/*/datapackage.json from linktable.yaml, so that
+    dpetl linktable keeps its metadata (e.g. dpetl_load) and only adds
+    the resources.
+    """
+    for descriptor in Path('datapackages').glob('*/linktable.yaml'):
+        text = replace_placeholders(descriptor.read_text(encoding='utf-8'), False)
+        metadata = {**yaml.safe_load(text), 'resources': []}
+
+        output = descriptor.parent / 'datapackage.json'
+        output.write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding='utf-8')
+
+
 def main():
-    parser = argparse.ArgumentParser(description='Prepare the datapackages before extract or load.')
-    parser.add_argument('step', choices=['extract', 'load'])
+    parser = argparse.ArgumentParser(description='Prepare the datapackages before extract, linktable or load.')
+    parser.add_argument('step', choices=['extract', 'linktable', 'load'])
     args = parser.parse_args()
+
+    if args.step == 'linktable':
+        pre_linktable()
+        return
 
     schema = Schema('datapackages/fields.yaml')
     fields = {field.name: field for field in schema.fields}
