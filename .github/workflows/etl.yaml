@@ -118,6 +118,8 @@ jobs:
           BOCLI_REQUEST_DELAY: ${{ vars.BOCLI_REQUEST_DELAY }}
           BOCLI_NETWORK_RETRIES: ${{ vars.BOCLI_NETWORK_RETRIES }}
           ANONYMIZE_SECRET_KEY: ${{ secrets.ANONYMIZE_SECRET_KEY }}
+          LFS_USERNAME: _jwt
+          LFS_PASSWORD: ${{ secrets.LFS_PASSWORD }}
           GH_APP_ID: ${{ secrets.GH_APP_ID }}
           GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
         run: |
@@ -136,7 +138,16 @@ jobs:
           fi
 
           python3 src/check_siafi.py --save-snapshot
-          task etl
+          task extract
+          task transform
+
+          # A linktable combina todos os pacotes transformados nesta execução:
+          # com um único pacote, publicaria um dados_roperacional incompleto.
+          if [ -z "$ETL_PACKAGE" ]; then
+            task linktable
+          fi
+
+          task load
           divergent_years=$(python3 src/check_siafi.py)
           echo "divergent_years=$(echo "$divergent_years" | jq -cR 'split(" ")')" >> "$GITHUB_OUTPUT"
 
@@ -249,6 +260,8 @@ jobs:
           BOCLI_REQUEST_DELAY: ${{ vars.BOCLI_REQUEST_DELAY }}
           BOCLI_NETWORK_RETRIES: ${{ vars.BOCLI_NETWORK_RETRIES }}
           ANONYMIZE_SECRET_KEY: ${{ secrets.ANONYMIZE_SECRET_KEY }}
+          LFS_USERNAME: _jwt
+          LFS_PASSWORD: ${{ secrets.LFS_PASSWORD }}
           GH_APP_ID: ${{ secrets.GH_APP_ID }}
           GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
         run: |
