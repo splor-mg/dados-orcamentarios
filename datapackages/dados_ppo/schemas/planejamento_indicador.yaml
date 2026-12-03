@@ -1,114 +1,76 @@
 fields:
   - name: ano
-    type: number
 
   - name: ppag
-    type: number
 
   - name: uo_programa_cod
-    type: number
 
   - name: uo_programa_sigla
-    type: string
 
   - name: uo_programa_nome
-    type: string
 
   - name: ua_programa_nome
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: indicador_cod
-    type: number
 
   - name: indicador_desc
-    type: string
 
   - name: fonte_desc
-    type: string
 
   - name: formula_calculo
-    type: string
 
   - name: programa_exclusao
-    type: string
 
   - name: programa_novo
-    type: string
 
   - name: indicador_exclusao
-    type: string
 
   - name: indicador_novo
-    type: string
 
   - name: indicador_justificativa_inclusao_exclusao
-    type: string
 
   - name: polaridade
-    type: string
 
   - name: periodicidade
-    type: string
 
   - name: base_geografica
-    type: string
 
   - name: unidade_medida
-    type: string
 
   - name: indice_referencia
-    type: number
 
   - name: indice_referencia_apuracao
-    type: string
 
   - name: indice_referencia_apuracao_justificativa
-    type: string
 
   - name: indice_referencia_data_apuracao
-    type: string
 
   - name: previsao_ano0
-    type: number
 
   - name: apuracao_ano0
-    type: string
 
   - name: previsao_apuracao_justificativa_ano0
-    type: string
 
   - name: previsao_ano1
-    type: number
 
   - name: apuracao_ano1
-    type: string
 
   - name: previsao_apuracao_justificativa_ano1
-    type: string
 
   - name: previsao_ano2
-    type: number
 
   - name: apuracao_ano2
-    type: string
 
   - name: previsao_apuracao_justificativa_ano2
-    type: string
 
   - name: previsao_ano3
-    type: number
 
   - name: apuracao_ano3
-    type: string
 
   - name: previsao_apuracao_justificativa_ano3
-    type: string
 
   - name: data_cadastro
-    type: string

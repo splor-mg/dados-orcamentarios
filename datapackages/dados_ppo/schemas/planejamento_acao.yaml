@@ -1,156 +1,104 @@
 fields:
   - name: ano
-    type: number
 
   - name: ppag
-    type: number
 
   - name: uo_programa_cod
-    type: number
 
   - name: uo_programa_sigla
-    type: string
 
   - name: uo_programa_nome
-    type: string
 
   - name: poder_cod
-    type: number
 
   - name: poder_desc
-    type: string
 
   - name: governo_setor
-    type: string
 
   - name: orgao_cod
-    type: number
 
   - name: orgao_nome
-    type: string
 
   - name: uo_acao_cod
-    type: number
 
   - name: uo_acao_sigla
-    type: string
 
   - name: uo_acao_nome
-    type: string
 
   - name: ua_acao_nome
-    type: string
 
   - name: area_tematica_cod
-    type: number
 
   - name: area_tematica_desc
-    type: string
 
   - name: funcao_cod
-    type: number
 
   - name: funcao_desc
-    type: string
 
   - name: subfuncao_cod
-    type: number
 
   - name: subfuncao_desc
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: identificador_cod
-    type: number
 
   - name: identificador_desc
-    type: string
 
   - name: acao_cod
-    type: number
 
   - name: acao_desc
-    type: string
 
   - name: iag_cod
-    type: number
 
   - name: iag_desc
-    type: string
 
   - name: programa_exclusao
-    type: string
 
   - name: programa_novo
-    type: string
 
   - name: programa_justificativa_inclusao_exclusao
-    type: string
 
   - name: acao_exclusao
-    type: string
 
   - name: acao_novo
-    type: string
 
   - name: acao_justificativa_inclusao_exclusao
-    type: string
 
   - name: projeto_estrategico
-    type: string
 
   - name: publico_alvo
-    type: string
 
   - name: produto
-    type: string
 
   - name: produto_especificacao
-    type: string
 
   - name: unidade_medida
-    type: string
 
   - name: politica_mulheres
-    type: string
 
   - name: acao_finalidade
-    type: string
 
   - name: acao_descricao
-    type: string
 
   - name: base_legal
-    type: string
 
   - name: vlr_meta_fisica_ano0
-    type: number
 
   - name: vlr_meta_fisica_ano1
-    type: number
 
   - name: vlr_meta_fisica_ano2
-    type: number
 
   - name: vlr_meta_fisica_ano3
-    type: number
 
   - name: vlr_meta_orcamentaria_ano0
-    type: number
 
   - name: vlr_meta_orcamentaria_ano1
-    type: number
 
   - name: vlr_meta_orcamentaria_ano2
-    type: number
 
   - name: vlr_meta_orcamentaria_ano3
-    type: number
 
   - name: data_cadastro
-    type: string

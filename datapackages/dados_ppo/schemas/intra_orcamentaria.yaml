@@ -1,84 +1,56 @@
 fields:
   - name: ano
-    type: number
 
   - name: uo_beneficiada_cod
-    type: number
 
   - name: uo_beneficiada_sigla
-    type: string
 
   - name: uo_beneficiada_nome
-    type: string
 
   - name: uo_repassadora_cod
-    type: number
 
   - name: uo_repassadora_sigla
-    type: string
 
   - name: uo_repassadora_nome
-    type: string
 
   - name: funcao_cod
-    type: number
 
   - name: funcao_desc
-    type: string
 
   - name: subfuncao_cod
-    type: number
 
   - name: subfuncao_desc
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: acao_cod
-    type: number
 
   - name: acao_desc
-    type: string
 
   - name: categoria_cod
-    type: number
 
   - name: categoria_desc
-    type: string
 
   - name: grupo_cod
-    type: number
 
   - name: grupo_desc
-    type: string
 
   - name: modalidade_cod
-    type: number
 
   - name: modalidade_desc
-    type: string
 
   - name: elemento_cod
-    type: number
 
   - name: elemento_desc
-    type: string
 
   - name: elemento_item_cod
-    type: number
 
   - name: elemento_item_desc
-    type: string
 
   - name: vlr_recebido
-    type: number
 
   - name: vlr_detalhado
-    type: number
 
   - name: data_cadastro
-    type: string

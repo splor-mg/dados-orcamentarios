@@ -1,90 +1,60 @@
 fields:
   - name: ano
-    type: number
 
   - name: poder_cod
-    type: number
 
   - name: poder_desc
-    type: string
 
   - name: orgao_cod
-    type: number
 
   - name: orgao_nome
-    type: string
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: funcao_cod
-    type: number
 
   - name: funcao_desc
-    type: string
 
   - name: subfuncao_cod
-    type: number
 
   - name: subfuncao_desc
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: identificador_cod
-    type: number
 
   - name: identificador_desc
-    type: string
 
   - name: projeto_atividade_cod
-    type: number
 
   - name: subprojeto_cod
-    type: number
 
   - name: acao_cod
-    type: string
 
   - name: acao_desc
-    type: string
 
   - name: iag_cod
-    type: number
 
   - name: iag_desc
-    type: string
 
   - name: categoria_invest_cod
-    type: number
 
   - name: categoria_invest_desc
-    type: string
 
   - name: natureza_invest_cod
-    type: number
 
   - name: natureza_invest_desc
-    type: string
 
   - name: fonte_invest_cod
-    type: number
 
   - name: fonte_invest_desc
-    type: string
 
   - name: vlr_loa_desp
-    type: number
 
   - name: data_cadastro
-    type: string

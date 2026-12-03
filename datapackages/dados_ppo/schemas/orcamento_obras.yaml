@@ -1,108 +1,72 @@
 fields:
   - name: ano
-    type: number
 
   - name: poder_cod
-    type: number
 
   - name: poder_desc
-    type: string
 
   - name: orgao_cod
-    type: number
 
   - name: orgao_nome
-    type: string
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: funcao_cod
-    type: number
 
   - name: funcao_desc
-    type: string
 
   - name: subfuncao_cod
-    type: number
 
   - name: subfuncao_desc
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: identificador_cod
-    type: number
 
   - name: identificador_desc
-    type: string
 
   - name: projeto_atividade_cod
-    type: number
 
   - name: subprojeto_cod
-    type: number
 
   - name: acao_cod
-    type: number
 
   - name: acao_desc
-    type: string
 
   - name: iag_cod
-    type: number
 
   - name: iag_desc
-    type: string
 
   - name: obra_cod
-    type: number
 
   - name: obra_num
-    type: number
 
   - name: obra_desc
-    type: string
 
   - name: obra_siad
-    type: string
 
   - name: obra_siad_cod
-    type: number
 
   - name: obra_status
-    type: string
 
   - name: obra_quantidade
-    type: number
 
   - name: unidade_medida_alterar
-    type: string
 
   - name: unidade_medida
-    type: string
 
   - name: regiao_geografica_intermediaria_desc
-    type: string
 
   - name: municipio_desc
-    type: string
 
   - name: vlr_tesouro
-    type: number
 
   - name: vlr_outros
-    type: number
 
   - name: data_cadastro
-    type: string

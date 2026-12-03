@@ -1,24 +1,16 @@
 fields:
   - name: ano
-    type: number
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: pessoal_classificacao
-    type: string
 
   - name: pessoal_categoria
-    type: string
 
   - name: pessoal_quantidade
-    type: number
 
   - name: data_cadastro
-    type: string
