@@ -27,7 +27,7 @@ on:
           - "2022"
 
   schedule:
-    - cron: "0 05 * * 1-5"
+    - cron: "0 08 * * 1-5"
 
 permissions:
   actions: read
