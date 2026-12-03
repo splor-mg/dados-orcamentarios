@@ -7,6 +7,12 @@ dpetl_load:
   level: orgs
   visibility: public
   mode: git
+  lfs:
+    url: https://datamart-giftless.h0ydxp.easypanel.host/{owner}/{repo}.git/info/lfs
+
+dpetl_linktable:
+  facts: ['vlr_*']
+  resource_list: [alteracoes_orcamentarias, cota, credito, execucao, execucao_alem_credito, receita, restos_pagar, restos_pagar_folha]
 
 custom:
   - sources:

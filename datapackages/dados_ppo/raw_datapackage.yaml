@@ -6,6 +6,16 @@ dpetl_load:
   repo: dados-ppo-{{year1}}
   level: orgs
   visibility: public
+  lfs:
+    url: https://datamart-giftless.h0ydxp.easypanel.host/{owner}/{repo}.git/info/lfs
+
+# TODO: fora da linktable dados_roperacional até a equipe definir como
+# tratar o PPO, que só é processado em setembro na execução agendada.
+# dpetl_linktable:
+#   facts: ['vlr_*']
+#   resource_list: [classificacao_despesa, classificacao_fonte, classificacao_iag, classificacao_ipu, classificacao_investimento, classificacao_municipio, classificacao_receita,
+#                   intra_orcamentaria, orcamento_despesa, orcamento_despesa_investimento, orcamento_limite, orcamento_obras, orcamento_pessoal, orcamento_receita, orcamento_receita_investimento,
+#                   orcamento_repasse, planejamento_acao, planejamento_indicador, planejamento_localizador, planejamento_programa]
 
 custom:
   - sources:

@@ -6,6 +6,12 @@ dpetl_load:
   repo: dados-siad
   level: orgs
   visibility: public
+  lfs:
+    url: https://datamart-giftless.h0ydxp.easypanel.host/{owner}/{repo}.git/info/lfs
+
+dpetl_linktable:
+  facts: ['vlr_*']
+  resource_list: [execucao_siad]
 
 resources:
   - name: execucao_siad

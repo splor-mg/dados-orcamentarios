@@ -6,6 +6,12 @@ dpetl_load:
   repo: dados-aux-contratos
   level: orgs
   visibility: public
+  lfs:
+    url: https://datamart-giftless.h0ydxp.easypanel.host/{owner}/{repo}.git/info/lfs
+
+dpetl_linktable:
+  facts: ['vlr_*']
+  resource_list: [aux_contratos]
 
 resources:
   - name: aux_contratos
