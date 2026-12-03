@@ -8,7 +8,7 @@ version = '0.1.0'
 dependencies = [
     'taskipy (>=1.14.1,<2.0.0)',
     'python-dotenv (>=1.2.1,<2.0.0)',
-    'dpetl[github-app,sql] (>=0.20.0)',
+    'dpetl[github-app,sql] (>=0.22.0)',
     'impyla (>=0.24.0,<0.25.0)',
     'bocli @ git+https://github.com/splor-mg/bo-cli.git',
     'zendt (>=0.1.1,<0.2.0)',
