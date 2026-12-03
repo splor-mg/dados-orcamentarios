@@ -1,102 +1,68 @@
 fields:
   - name: ano
-    type: number
 
   - name: ppag
-    type: number
 
   - name: poder_cod
-    type: number
 
   - name: poder_desc
-    type: string
 
   - name: orgao_cod
-    type: number
 
   - name: orgao_nome
-    type: string
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: ua_programa_nome
-    type: string
 
   - name: programa_cod
-    type: number
 
   - name: programa_desc
-    type: string
 
   - name: area_tematica_cod
-    type: number
 
   - name: area_tematica_desc
-    type: string
 
   - name: setor
-    type: string
 
   - name: programa_exclusao
-    type: string
 
   - name: programa_novo
-    type: string
 
   - name: programa_justificativa_inclusao_exclusao
-    type: string
 
   - name: tipo_de_programa
-    type: string
 
   - name: horizonte_temporal
-    type: string
 
   - name: ods_cod
-    type: number
 
   - name: ods_titulo
-    type: string
 
   - name: ods_subtitulo
-    type: string
 
   - name: objetivo_estrategico
-    type: string
 
   - name: diretriz_estrategica
-    type: string
 
   - name: estrategia_implementacao
-    type: string
 
   - name: programa_objetivo
-    type: string
 
   - name: programa_justificativa
-    type: string
 
   - name: causas
-    type: string
 
   - name: vlr_meta_orcamentaria_ano0
-    type: number
 
   - name: vlr_meta_orcamentaria_ano1
-    type: number
 
   - name: vlr_meta_orcamentaria_ano2
-    type: number
 
   - name: vlr_meta_orcamentaria_ano3
-    type: number
 
   - name: data_cadastro
-    type: string

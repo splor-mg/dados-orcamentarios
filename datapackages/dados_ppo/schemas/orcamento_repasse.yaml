@@ -1,57 +1,38 @@
 fields:
   - name: ano
-    type: number
 
   - name: uo_financiadora_cod
-    type: number
 
   - name: uo_financiadora_sigla
-    type: string
 
   - name: uo_financiadora_nome
-    type: string
 
   - name: uo_beneficiada_cod
-    type: number
 
   - name: uo_beneficiada_sigla
-    type: string
 
   - name: uo_beneficiada_nome
-    type: string
 
   - name: grupo_cod
-    type: number
 
   - name: grupo_desc
-    type: string
 
   - name: iag_cod
-    type: number
 
   - name: iag_desc
-    type: string
 
   - name: grupo_fonte_cod
-    type: number
 
   - name: grupo_fonte_desc
-    type: string
 
   - name: fonte_cod
-    type: number
 
   - name: fonte_desc
-    type: string
 
   - name: ipu_cod
-    type: number
 
   - name: ipu_desc
-    type: string
 
   - name: vlr_repasse
-    type: number
 
   - name: data_cadastro
-    type: string

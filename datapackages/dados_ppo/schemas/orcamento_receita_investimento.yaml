@@ -1,24 +1,16 @@
 fields:
   - name: ano
-    type: number
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: fonte_invest_cod
-    type: number
 
   - name: fonte_invest_desc
-    type: string
 
   - name: vlr_loa_rec_invest
-    type: number
 
   - name: data_cadastro
-    type: string

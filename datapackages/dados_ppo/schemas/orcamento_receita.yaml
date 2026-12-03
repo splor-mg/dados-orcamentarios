@@ -1,42 +1,28 @@
 fields:
   - name: ano
-    type: number
 
   - name: uo_cod
-    type: number
 
   - name: uo_sigla
-    type: string
 
   - name: uo_nome
-    type: string
 
   - name: receita_cod
-    type: string
 
   - name: receita_desc
-    type: string
 
   - name: fonte_cod
-    type: number
 
   - name: fonte_desc
-    type: string
 
   - name: base_legal
-    type: string
 
   - name: interpretacao
-    type: string
 
   - name: metodologia
-    type: string
 
   - name: vlr_ldo_rec
-    type: number
 
   - name: vlr_loa_rec
-    type: number
 
   - name: data_cadastro
-    type: string
