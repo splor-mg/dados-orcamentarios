@@ -9,6 +9,7 @@ on:
         default: todos
         options:
           - todos
+          - dados_apoio_loa
           - dados_aux_contratos
           - dados_check_siafi
           - dados_classificadores
@@ -109,6 +110,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           YEAR: ${{ inputs.year }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TENANT_ID: ${{ vars.TENANT_ID }}
+          CLIENT_ID: ${{ vars.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           BO_AUTH: ${{ vars.BO_AUTH }}
           BO_BASE_URL: ${{ vars.BO_BASE_URL }}
           BO_PASSWORD: ${{ secrets.BO_PASSWORD }}
@@ -128,7 +132,8 @@ jobs:
           elif [ "$EVENT_NAME" = "schedule" ] && [ "$(date +%m)" != "09" ]; then
             for raw in datapackages/*/raw_datapackage.yaml; do
               package=$(dirname "$raw")
-              if [ "$(basename "$package")" != "dados_ppo" ]; then
+              name=$(basename "$package")
+              if [ "$name" != "dados_ppo" ] && [ "$name" != "dados_apoio_loa" ]; then
                 ETL_DESCRIPTOR="$ETL_DESCRIPTOR -d $package/datapackage.yaml"
               fi
             done
