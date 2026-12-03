@@ -1,0 +1,10 @@
+fields:
+  - name: servidor
+    target: servidor_nome
+
+  - name: cargo
+    target: servidor_cargo
+
+  - name: ordem
+    type: number
+    target: ordem

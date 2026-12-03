@@ -1,0 +1,11 @@
+fields:
+  - name: COD_UO
+    type: number
+    target: uo_cod
+
+  - name: ACAO
+    type: number
+    target: acao_cod
+
+  - name: DESCRITIVO_ACAO
+    target: acao_desc

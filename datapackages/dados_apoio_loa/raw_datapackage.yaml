@@ -1,0 +1,84 @@
+name: dados_apoio_loa
+title: Tabelas auxiliares de apoio à geração dos volumes da LOA e do PPAG do exercício {{year1}}
+owner_org: secretaria-de-estado-de-planejamento-e-gestao-seplag
+dpetl_load:
+  owner: splor-mg
+  repo: dados-apoio-loa
+  level: orgs
+  visibility: public
+
+resources:
+  - name: demonstrativo_despesas_obrigatorias
+    type: table
+    path: data_raw/demonstrativo_despesas_obrigatorias.csv
+    scheme: file
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: schemas/demonstrativo_despesas_obrigatorias.yaml
+    dpetl_extract:
+      mode: sharepoint
+      site: https://cecad365.sharepoint.com/sites/SPLOR/
+      drive: Documentos
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/demonstrativo_despesas_obrigatorias.csv
+    dpetl_transform:
+      format: csv
+
+  - name: desc_base_legal_demonstrativos
+    type: table
+    path: data_raw/desc_base_legal_demonstrativos.xlsx
+    scheme: file
+    format: xlsx
+    mediatype: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    schema: schemas/desc_base_legal_demonstrativos.yaml
+    dpetl_extract:
+      mode: sharepoint
+      site: https://cecad365.sharepoint.com/sites/SPLOR/
+      drive: Documentos
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/desc_base_legal_demonstrativos.xlsx
+    dpetl_transform:
+      format: csv
+
+  - name: ffp_acoes
+    type: table
+    path: data_raw/ffp_acoes.xlsx
+    scheme: file
+    format: xlsx
+    mediatype: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    schema: schemas/ffp_acoes.yaml
+    dpetl_extract:
+      mode: sharepoint
+      site: https://cecad365.sharepoint.com/sites/SPLOR/
+      drive: Documentos
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/FFP_acoes.xlsx
+    dpetl_transform:
+      format: csv
+
+  - name: ficha_tecnica
+    type: table
+    path: data_raw/ficha_tecnica.xlsx
+    scheme: file
+    format: xlsx
+    mediatype: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    schema: schemas/ficha_tecnica.yaml
+    dpetl_extract:
+      mode: sharepoint
+      site: https://cecad365.sharepoint.com/sites/SPLOR/
+      drive: Documentos
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/ficha_tecnica.xlsx
+    dpetl_transform:
+      format: csv
+
+  - name: memoria_calculo
+    type: table
+    path: data/memoria_calculo.xlsx
+    scheme: file
+    format: xlsx
+    mediatype: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    schema: schemas/memoria_calculo.yaml
+    dpetl_extract:
+      mode: sharepoint
+      site: https://cecad365.sharepoint.com/sites/SPLOR/
+      drive: Documentos
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/memoria_calculo.xlsx
+    dpetl_transform: false

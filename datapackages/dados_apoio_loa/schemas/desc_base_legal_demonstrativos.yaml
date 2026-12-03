@@ -1,0 +1,9 @@
+fields:
+  - name: cod
+    target: tabela_volume1_nome
+
+  - name: desc
+    target: tabela_volume1_desc
+
+  - name: legislacao
+    target: legislacao

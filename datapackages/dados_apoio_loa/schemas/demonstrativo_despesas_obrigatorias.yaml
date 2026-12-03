@@ -1,0 +1,27 @@
+fields:
+  - name: PODER
+    target: poder_desc
+
+  - name: ESPECIFICACAO
+    target: especificacao
+
+  - name: NIVEL
+    target: nivel
+
+  - name: DESPESA_ANO1
+    target: vlr_despesa_ano1
+
+  - name: PERCENTUAL_ANO1
+    target: vlr_percentual_ano1
+
+  - name: DESPESA_ANO2
+    target: vlr_despesa_ano2
+
+  - name: PERCENTUAL_ANO2
+    target: vlr_percentual_ano2
+
+  - name: DESPESA_ANO3
+    target: vlr_despesa_ano3
+
+  - name: PERCENTUAL_ANO3
+    target: vlr_percentual_ano3

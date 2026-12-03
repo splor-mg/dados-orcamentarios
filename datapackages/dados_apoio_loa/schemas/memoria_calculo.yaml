@@ -1,0 +1,5 @@
+fields:
+  - name: ACAO_COD
+    type: number
+
+  - name: ACAO_DESC
