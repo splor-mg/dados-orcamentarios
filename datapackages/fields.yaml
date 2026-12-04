@@ -1698,7 +1698,7 @@ fields:
     description: |
       Código de unidade orçamentária que financia despesas de outro orgão por meio do repasse da receita arrecadada.
     constraints:
-      pattern: '^[1-9]\d{3}$'
+      pattern: '^(0|[1-9]\d{3})$'
 
   - name: uo_financiadora_nome
     type: string

@@ -26,7 +26,7 @@ fields:
     target: grupo_cod
     join:
       path: datapackages/dados_classificadores/data/grupo_categoria.csv
-      columns: {grupo_desc: grupo_desc}
+      columns: {grupo_desc: grupo_desc, categoria_cod: categoria_cod, categoria_desc: categoria_desc}
       by: {ano: ano}
 
   - name: Modalidade Aplicação - Código

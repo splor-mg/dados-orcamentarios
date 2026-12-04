@@ -7,6 +7,10 @@ fields:
 
   - name: uo_nome
 
+  - name: categoria_cod
+
+  - name: categoria_desc
+  
   - name: grupo_cod
 
   - name: grupo_desc

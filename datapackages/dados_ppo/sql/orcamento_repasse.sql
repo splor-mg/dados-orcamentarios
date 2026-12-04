@@ -12,6 +12,8 @@ SELECT
         AS uo_beneficiada_cod,
     uo_beneficiada.sigla AS uo_beneficiada_sigla,
     uo_beneficiada.descricao AS uo_beneficiada_nome,
+    CAST(tb_tab_grupo_despesa.cod_categoria AS BIGINT) AS categoria_cod,
+    tb_tab_categoria.descricao AS categoria_desc,
     CAST(tb_tab_repasse_recurso.cod_grupo_despesa AS BIGINT) AS grupo_cod,
     tb_tab_grupo_despesa.descricao AS grupo_desc,
     CAST(tb_tab_repasse_recurso.cod_iag AS BIGINT) AS iag_cod,
@@ -35,6 +37,8 @@ LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_unidade_orcamentaria uo_beneficiad
     AND uo_beneficiada.cod_orcamentario_uo = tb_tab_repasse_recurso.cod_orcamentario_uo_b
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_grupo_despesa
     ON tb_tab_grupo_despesa.cod_grupo_despesa = tb_tab_repasse_recurso.cod_grupo_despesa
+LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_categoria
+    ON tb_tab_categoria.cod_categoria = tb_tab_grupo_despesa.cod_categoria
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_iag
     ON tb_tab_iag.cod_iag = tb_tab_repasse_recurso.cod_iag
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_grupo_fonte
