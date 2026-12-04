@@ -6,6 +6,8 @@ dpetl_load:
   repo: dados-apoio-loa
   level: orgs
   visibility: public
+etl:
+  months: [9]
 
 resources:
   - name: demonstrativo_despesas_obrigatorias
