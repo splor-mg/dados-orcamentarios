@@ -4,24 +4,52 @@ fields:
 
   - name: Código Unidade Orçamentária
     target: uo_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
+      by: {ano_empenho: ano}
 
   - name: Projeto_Atividade - Código
     target: acao_cod
+    join:
+      path: datapackages/dados_classificadores/data/acao.csv
+      columns: {acao_desc: acao_desc}
+      by: {ano_empenho: ano}
 
   - name: Grupo Despesa - Código
     target: grupo_cod
+    join:
+      path: datapackages/dados_classificadores/data/grupo_categoria.csv
+      columns: {grupo_desc: grupo_desc}
+      by: {ano_empenho: ano}
 
   - name: Identificador Orçamento - Código
     target: iag_cod
+    join:
+      path: datapackages/dados_classificadores/data/iag.csv
+      columns: {iag_desc: iag_desc}
+      by: {ano_empenho: ano}
 
   - name: Fonte Recurso - Código
     target: fonte_cod
+    join:
+      path: datapackages/dados_classificadores/data/fonte.csv
+      columns: {fonte_desc: fonte_desc}
+      by: {ano_empenho: ano}
 
   - name: Procedência - Código
     target: ipu_cod
+    join:
+      path: datapackages/dados_classificadores/data/ipu.csv
+      columns: {ipu_desc: ipu_desc}
+      by: {ano_empenho: ano}
 
   - name: Código Elemento Item Despesa
     target: elemento_item_cod
+    join:
+      path: datapackages/dados_classificadores/data/elemento_item.csv
+      columns: {elemento_item_desc: elemento_item_desc}
+      by: {ano_empenho: ano}
 
   - name: Tipo Material/Serviço
     target: tipo_material_servico
@@ -58,6 +86,10 @@ fields:
 
   - name: CNPJ/CPF Fornecedor - Formatado
     target: cnpj_cpf_formatado
+    anonymize:
+      method: aes_siv
+      annotation: CPF:11
+      filter: 'len([c for c in cnpj_cpf_formatado if c.isdigit()]) == 11'
 
   - name: Material/Serviço
     target: material_servico_desc

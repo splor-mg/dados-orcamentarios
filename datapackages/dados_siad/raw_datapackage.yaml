@@ -6,6 +6,8 @@ dpetl_load:
   repo: dados-siad
   level: orgs
   visibility: public
+etl:
+  depends_on: [dados_classificadores]
 
 resources:
   - name: execucao_siad

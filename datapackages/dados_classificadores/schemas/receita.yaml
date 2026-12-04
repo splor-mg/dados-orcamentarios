@@ -4,6 +4,7 @@ fields:
 
   - name: Classificação Receita - Código
     target: receita_cod
+    replace: {'[.]': ''}
 
   - name: Classificação Receita - Descrição
     target: receita_desc
