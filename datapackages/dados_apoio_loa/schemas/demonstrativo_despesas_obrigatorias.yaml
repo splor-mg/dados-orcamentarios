@@ -10,18 +10,30 @@ fields:
 
   - name: DESPESA_ANO1
     target: vlr_despesa_ano1
+    type: number
+    decimalChar: ','
 
   - name: PERCENTUAL_ANO1
     target: vlr_percentual_ano1
+    type: number
+    decimalChar: ','
 
   - name: DESPESA_ANO2
     target: vlr_despesa_ano2
+    type: number
+    decimalChar: ','
 
   - name: PERCENTUAL_ANO2
     target: vlr_percentual_ano2
+    type: number
+    decimalChar: ','
 
   - name: DESPESA_ANO3
     target: vlr_despesa_ano3
+    type: number
+    decimalChar: ','
 
   - name: PERCENTUAL_ANO3
     target: vlr_percentual_ano3
+    type: number
+    decimalChar: ','
