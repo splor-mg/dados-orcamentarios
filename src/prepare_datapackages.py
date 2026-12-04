@@ -3,9 +3,12 @@ import json
 import os
 import re
 from datetime import date
+from http import HTTPStatus
 from pathlib import Path
 
+import requests
 import yaml
+from dpetl.load import lfs
 from frictionless import Package, Schema
 
 today = date.today()
@@ -18,6 +21,10 @@ REMOVE_JOIN = ('dados_aux_contratos', 'dados_classificadores', 'dados_ppo', 'dad
 # Packages built by dpetl linktable: fields.yaml is not applied, since its
 # constraints (e.g. required) don't hold in the linktable
 SKIP_FIELDS = ('dados_roperacional',)
+
+RAW_URL = 'https://raw.githubusercontent.com'
+LFS_POINTER = b'version https://git-lfs.github.com/spec/v1'
+LFS_MEDIATYPE = 'application/vnd.git-lfs+json'
 
 
 def replace_placeholders(text, previous):
@@ -101,12 +108,105 @@ def pre_load(fields):
     build_descriptors('datapackage.json', 'datapackage.json', 'name', fields)
 
 
+def get_published(owner, repo):
+    """
+    Return the repo and descriptor of the last published version of a
+    package. Packages published for the next year (e.g. dados-ppo-{{year1}})
+    only exist after their yearly update, so the previous year is tried
+    when the repo is not found.
+    """
+    candidates = [repo]
+    match = re.fullmatch(r'(.*-)(\d{4})', repo)
+    if match:
+        candidates.append(f'{match.group(1)}{int(match.group(2)) - 1}')
+
+    for candidate in candidates:
+        r = requests.get(f'{RAW_URL}/{owner}/{candidate}/HEAD/datapackage.json', timeout=60)
+        if r.status_code == HTTPStatus.OK:
+            return candidate, r.json()
+        if r.status_code != HTTPStatus.NOT_FOUND:
+            r.raise_for_status()
+
+    raise SystemExit(f'[ERROR] No published package found in {owner}/{" or ".join(candidates)}.')
+
+
+def lfs_download(pointer, endpoint, auth):
+    """Download the content of an LFS pointer file from the LFS server."""
+    oid = re.search(r'^oid sha256:([0-9a-f]{64})$', pointer, re.M).group(1)
+    size = int(re.search(r'^size (\d+)$', pointer, re.M).group(1))
+
+    r = requests.post(
+        f'{endpoint}/objects/batch',
+        json={'operation': 'download', 'transfers': ['basic'], 'objects': [{'oid': oid, 'size': size}]},
+        headers={'Accept': LFS_MEDIATYPE, 'Content-Type': LFS_MEDIATYPE},
+        auth=auth,
+        timeout=60,
+    )
+    r.raise_for_status()
+    obj = r.json()['objects'][0]
+
+    if 'error' in obj:
+        raise SystemExit(f'[ERROR] LFS object {oid}: {obj["error"].get("message")}')
+
+    action = obj['actions']['download']
+    headers = action.get('header', {})
+    r = requests.get(action['href'], headers=headers, auth=lfs.transfer(endpoint, auth, action['href'], headers), timeout=600)
+    r.raise_for_status()
+    return r.content
+
+
+def fetch_published(folder):
+    """
+    Download the last published version of a package that was not
+    transformed in this run (e.g. dados_ppo, which only changes in
+    September), so the linktable still has its data. The package keeps its
+    local dpetl_linktable and is not loaded again.
+    """
+    local = yaml.safe_load((folder / 'datapackage.yaml').read_text(encoding='utf-8'))
+    settings = local['dpetl_load']
+    owner = settings['owner']
+
+    repo, descriptor = get_published(owner, settings['repo'])
+    print(f'[INFO] {folder.name} not transformed in this run: using the data published in {owner}/{repo}.')
+
+    lfs_settings = settings.get('lfs')
+    url = lfs_settings.get('url') if isinstance(lfs_settings, dict) else None
+    endpoint = lfs.get_endpoint(url, owner, repo)
+    auth = lfs.get_auth(url, None) if url else None
+
+    for resource in descriptor['resources']:
+        r = requests.get(f'{RAW_URL}/{owner}/{repo}/HEAD/{resource["path"]}', timeout=600)
+        r.raise_for_status()
+        content = r.content
+
+        if content.startswith(LFS_POINTER):
+            content = lfs_download(content.decode(), endpoint, auth)
+
+        path = folder / resource['path']
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    descriptor['dpetl_linktable'] = local['dpetl_linktable']
+    descriptor['dpetl_load'] = False
+
+    output = folder / 'datapackage.json'
+    output.write_text(json.dumps(descriptor, indent=2, ensure_ascii=False), encoding='utf-8')
+
+
 def pre_linktable():
     """
-    Build datapackages/*/datapackage.json from linktable.yaml, so that
-    dpetl linktable keeps its metadata (e.g. dpetl_load) and only adds
-    the resources.
+    Download the published version of packages with dpetl_linktable that
+    were not transformed in this run, and build datapackages/*/datapackage.json
+    from linktable.yaml, so that dpetl linktable keeps its metadata (e.g.
+    dpetl_load) and only adds the resources.
     """
+    for descriptor in Path('datapackages').glob('*/datapackage.yaml'):
+        transformed = (descriptor.parent / 'datapackage.json').exists()
+        config = yaml.safe_load(descriptor.read_text(encoding='utf-8')).get('dpetl_linktable')
+
+        if config and not transformed:
+            fetch_published(descriptor.parent)
+
     for descriptor in Path('datapackages').glob('*/linktable.yaml'):
         text = replace_placeholders(descriptor.read_text(encoding='utf-8'), False)
         metadata = {**yaml.safe_load(text), 'resources': []}
