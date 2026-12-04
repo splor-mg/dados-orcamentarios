@@ -4,3 +4,9 @@ fields:
 
   - name: Razão Social Credor
     target: razao_social_credor
+    anonymize:
+      method: '[INFORMACAO COM RESTRICAO DE ACESSO]'
+      filter: >
+        cnpj_cpf_formatado.startswith('CPF:') and (
+          (int(ano) > 2021 and int(uo_cod) == 4291 and int(upg_cod) == 761) or
+          (int(uo_cod) == 2041 and int(elemento_item_cod) == 3102))

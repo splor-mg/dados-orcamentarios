@@ -7,12 +7,25 @@ fields:
 
   - name: Unidade Orçamentária - Código
     target: uo_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
+      by: {ano: ano}
 
   - name: Fonte Recurso - Código
     target: fonte_cod
+    join:
+      path: datapackages/dados_classificadores/data/fonte.csv
+      columns: {fonte_desc: fonte_desc}
+      by: {ano: ano}
 
   - name: Classificação Receita - Código
     target: receita_cod
+    replace: {'[.]': ''}
+    join:
+      path: datapackages/dados_classificadores/data/receita.csv
+      columns: {receita_desc: receita_desc}
+      by: {ano: ano}
 
   - name: Classificação Receita - Formatado
     target: receita_cod_formatado

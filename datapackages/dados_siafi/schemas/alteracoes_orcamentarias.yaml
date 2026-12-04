@@ -22,30 +22,66 @@ fields:
 
   - name: Unidade Orçamentária - Código
     target: uo_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
+      by: {ano: ano}
 
   - name: Função - Código
     target: funcao_cod
+    join:
+      path: datapackages/dados_classificadores/data/funcao.csv
+      columns: {funcao_desc: funcao_desc}
+      by: {ano: ano}
 
   - name: Programa - Código
     target: programa_cod
+    join:
+      path: datapackages/dados_classificadores/data/programa.csv
+      columns: {programa_desc: programa_desc}
+      by: {ano: ano}
 
   - name: Projeto_Atividade - Código
     target: acao_cod
+    join:
+      path: datapackages/dados_classificadores/data/acao.csv
+      columns: {acao_desc: acao_desc}
+      by: {ano: ano}
 
   - name: Grupo Despesa - Código
     target: grupo_cod
+    join:
+      path: datapackages/dados_classificadores/data/grupo_categoria.csv
+      columns: {grupo_desc: grupo_desc}
+      by: {ano: ano}
 
   - name: Modalidade Aplicação - Código
     target: modalidade_cod
+    join:
+      path: datapackages/dados_classificadores/data/modalidade.csv
+      columns: {modalidade_desc: modalidade_desc}
+      by: {ano: ano}
 
   - name: Identificador Orçamento - Código
     target: iag_cod
+    join:
+      path: datapackages/dados_classificadores/data/iag.csv
+      columns: {iag_desc: iag_desc}
+      by: {ano: ano}
 
   - name: Fonte Recurso - Código
     target: fonte_cod
+    join:
+      path: datapackages/dados_classificadores/data/fonte.csv
+      columns: {fonte_desc: fonte_desc}
+      by: {ano: ano}
 
   - name: Procedência - Código
     target: ipu_cod
+    join:
+      path: datapackages/dados_classificadores/data/ipu.csv
+      columns: {ipu_desc: ipu_desc}
+      by: {ano: ano}
 
   - name: Crédito Adicional - Código
     target: origem_credito_cod

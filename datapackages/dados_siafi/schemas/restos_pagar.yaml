@@ -10,12 +10,21 @@ fields:
 
   - name: Unidade Orçamentária - Código
     target: uo_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
+      by: {ano: ano}
 
   - name: Unidade Executora - Código
     target: ue_cod
 
   - name: Unid Orçam Financiadora Gasto - Cod
-    target: uo_fin_cod
+    target: uo_financiadora_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_fin_nome: uo_nome}
+      key: uo_cod
+      by: {ano: ano}
 
   - name: Unid Programação Gasto - Código
     target: upg_cod
@@ -23,34 +32,50 @@ fields:
   - name: Função - Código
     target: funcao_cod
     join:
+      path: datapackages/dados_classificadores/data/funcao.csv
+      columns: {funcao_desc: funcao_desc}
       by: {ano_rp: ano}
 
   - name: Projeto_Atividade - Código
     target: acao_cod
     join:
+      path: datapackages/dados_classificadores/data/acao.csv
+      columns: {acao_desc: acao_desc}
       by: {ano_rp: ano}
 
   - name: Grupo Despesa - Código
     target: grupo_cod
     join:
+      path: datapackages/dados_classificadores/data/grupo_categoria.csv
+      columns: {grupo_desc: grupo_desc}
       by: {ano_rp: ano}
 
   - name: Modalidade Aplicação - Código
     target: modalidade_cod
     join:
+      path: datapackages/dados_classificadores/data/modalidade.csv
+      columns: {modalidade_desc: modalidade_desc}
       by: {ano_rp: ano}
 
   - name: Identificador Orçamento - Código
     target: iag_cod
+    join:
+      path: datapackages/dados_classificadores/data/iag.csv
+      columns: {iag_desc: iag_desc}
+      by: {ano: ano}
 
   - name: Fonte Recurso - Código
     target: fonte_cod
     join:
+      path: datapackages/dados_classificadores/data/fonte.csv
+      columns: {fonte_desc: fonte_desc}
       by: {ano_rp: ano}
 
   - name: Procedência - Código
     target: ipu_cod
     join:
+      path: datapackages/dados_classificadores/data/ipu.csv
+      columns: {ipu_desc: ipu_desc}
       by: {ano_rp: ano}
 
   - name: Elemento origem DEA
@@ -62,6 +87,8 @@ fields:
   - name: Elemento Item Despesa - Código
     target: elemento_item_cod
     join:
+      path: datapackages/dados_classificadores/data/elemento_item.csv
+      columns: {elemento_item_desc: elemento_item_desc}
       by: {ano_rp: ano}
 
   - name: Número Empenho
@@ -69,6 +96,17 @@ fields:
 
   - name: CNPJ_CPF Credor - Formatado
     target: cnpj_cpf_formatado
+    join:
+      path: datapackages/dados_classificadores/data_raw/razao_social.csv
+      descriptor:
+        path: datapackages/dados_classificadores/datapackage.yaml
+        resource: razao_social
+      columns: {razao_social_credor: Razão Social Credor}
+      key: CNPJ_CPF Credor - Formatado
+    anonymize:
+      method: aes_siv
+      annotation: CPF:11
+      filter: 'len([c for c in cnpj_cpf_formatado if c.isdigit()]) == 11'
 
   - name: ContratoConvênio Entrada
     target: num_contrato_entrada

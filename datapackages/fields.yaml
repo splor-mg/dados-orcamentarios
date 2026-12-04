@@ -9,10 +9,6 @@ fields:
     constraints:
       pattern: '^[1-9]\d{3}$'
     missingValues: ['0', '']
-    join:
-      path: datapackages/dados_classificadores/data/acao.csv
-      columns: {acao_desc: acao_desc}
-      by: {ano: ano}
 
   - name: acao_desc
     type: string
@@ -239,17 +235,6 @@ fields:
     constraints:
       pattern: '^(\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}|\d{3}\.\d{3}\.\d{3}[/-]\d{2}|CPF:[0-9a-f]{32})$'
     missingValues: ['0', '99999999999999']
-    join:
-      path: datapackages/dados_classificadores/data_raw/razao_social.csv
-      descriptor:
-        path: datapackages/dados_classificadores/datapackage.yaml
-        resource: razao_social
-      columns: {razao_social_credor: Razão Social Credor}
-      key: CNPJ_CPF Credor - Formatado
-    anonymize:
-      method: aes_siv
-      annotation: CPF:11
-      filter: 'len([c for c in cnpj_cpf_formatado if c.isdigit()]) == 11'
 
   - name: cod_item_formatado
     type: string
@@ -374,10 +359,6 @@ fields:
     constraints:
       pattern: '^[1-9]\d{0,3}$'
     missingValues: ['0', '']
-    join:
-      path: datapackages/dados_classificadores/data/elemento_item.csv
-      columns: {elemento_item_desc: elemento_item_desc}
-      by: {ano: ano}
 
   - name: elemento_item_desc
     type: string
@@ -410,10 +391,6 @@ fields:
     constraints:
       required: true
       pattern: '^(0|[1-9]\d{0,1})$'
-    join:
-      path: datapackages/dados_classificadores/data/fonte.csv
-      columns: {fonte_desc: fonte_desc}
-      by: {ano: ano}
 
   - name: fonte_desc
     type: string
@@ -455,10 +432,6 @@ fields:
       Um programa pode ter ações atreladas a distintas funções, assim como uma unidade orçamentária, mas cada ação só pode ter uma única função.
     constraints:
       pattern: '^\d{1,2}$'
-    join:
-      path: datapackages/dados_classificadores/data/funcao.csv
-      columns: {funcao_desc: funcao_desc}
-      by: {ano: ano}
 
   - name: funcao_desc
     type: string
@@ -485,10 +458,6 @@ fields:
       A Portaria Interministerial STN/SOF n.o 163/01 definiu como grupos de despesa: (1) pessoal e encargos sociais, (2) juros e encargos da dívida, (3) outras despesas correntes, (4) investimentos, (5) inversões financeiras e (6) amortização da dívida.
     constraints:
       pattern: '^([0-6]|9)$'
-    join:
-      path: datapackages/dados_classificadores/data/grupo_categoria.csv
-      columns: {grupo_desc: grupo_desc}
-      by: {ano: ano}
 
   - name: grupo_desc
     type: string
@@ -529,10 +498,6 @@ fields:
       Código do identificador do orçamento conforme o SIAFI-MG.
     constraints:
       pattern: '^[0-7]$'
-    join:
-      path: datapackages/dados_classificadores/data/iag.csv
-      columns: {iag_desc: iag_desc}
-      by: {ano: ano}
 
   - name: iag_desc
     type: string
@@ -756,10 +721,6 @@ fields:
       O identificador de procedência e uso (IPU) informa, dentre outros, se os recursos serão para livre utilização, se foram transferidos de outra unidade orçamentária, se objetivam oferecer contrapartida a convênios, acordos e ajustes, se voltam para o financiamento de inativos do FFP ou ainda se referem-se aos investimentos do Propag.
     constraints:
       pattern: '^\d{1}$'
-    join:
-      path: datapackages/dados_classificadores/data/ipu.csv
-      columns: {ipu_desc: ipu_desc}
-      by: {ano: ano}
 
   - name: ipu_desc
     type: string
@@ -971,10 +932,6 @@ fields:
     constraints:
       pattern: '^\d{2}$'
     missingValues: ['0', '']
-    join:
-      path: datapackages/dados_classificadores/data/modalidade.csv
-      columns: {modalidade_desc: modalidade_desc}
-      by: {ano: ano}
 
   - name: modalidade_desc
     type: string
@@ -1386,10 +1343,6 @@ fields:
       O programa representa uma política pública que visa o enfrentamento de um problema ou oportunidade, sendo mensurado por indicadores.
     constraints:
       pattern: '^\d{1,3}$'
-    join:
-      path: datapackages/dados_classificadores/data/programa.csv
-      columns: {programa_desc: programa_desc}
-      by: {ano: ano}
 
   - name: programa_desc
     type: string
@@ -1484,12 +1437,6 @@ fields:
       Razão social do credor.
     constraints:
       maxLength: 500
-    anonymize:
-      method: '[INFORMACAO COM RESTRICAO DE ACESSO]'
-      filter: >
-        cnpj_cpf_formatado.startswith('CPF:') and (
-          (int(ano) > 2021 and int(uo_cod) == 4291 and int(upg_cod) == 761) or
-          (int(uo_cod) == 2041 and int(elemento_item_cod) == 3102))
 
   - name: receita_cod
     type: string
@@ -1499,11 +1446,6 @@ fields:
     constraints:
       required: true
       pattern: '^(0|[1-9]\d{9,12}|[1-9]\.[1-9]\.[1-9]\.[1-9]\.\d{2}\.\d\.[1-9]\.\d{2}\.\d{3})$'
-    replace: {'[.]': ''}
-    join:
-      path: datapackages/dados_classificadores/data/receita.csv
-      columns: {receita_desc: receita_desc}
-      by: {ano: ano}
 
   - name: receita_cod_formatado
     type: string
@@ -1596,10 +1538,6 @@ fields:
       Tal como ocorre com a função, o critério que preside a definição da subfunção é a natureza do objeto da ação.
     constraints:
       pattern: '^\d{1,3}$'
-    join:
-      path: datapackages/dados_classificadores/data/subfuncao.csv
-      columns: {subfuncao_desc: subfuncao_desc}
-      by: {ano: ano}
 
   - name: subfuncao_desc
     type: string
@@ -1753,29 +1691,12 @@ fields:
     constraints:
       required: true
       pattern: '^[1-9]\d{3}$'
-    join:
-      path: datapackages/dados_classificadores/data/uo.csv
-      columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
-      by: {ano: ano}
-
-  - name: uo_fin_cod
-    type: string
-    title: Unidade Orçamentária Financiadora Gasto - Código
-    description: |
-      Código de unidade orçamentária que financia despesas de outro orgão por meio do repasse da receita arrecadada.
-    constraints:
-      pattern: '^(0|[1-9]\d{3})$'
-    join:
-      path: datapackages/dados_classificadores/data/uo.csv
-      columns: {uo_fin_nome: uo_nome}
-      key: uo_cod
-      by: {ano: ano}
 
   - name: uo_financiadora_cod
     type: string
     title: Unidade Orçamentária Financiadora - Código
     description: |
-      .
+      Código de unidade orçamentária que financia despesas de outro orgão por meio do repasse da receita arrecadada.
     constraints:
       pattern: '^[1-9]\d{3}$'
 
@@ -1783,7 +1704,7 @@ fields:
     type: string
     title: Unidade Orçamentária Financiadora - Nome
     description: |
-      .
+      Nome da unidade orçamentária que financia despesas de outro órgão por meio do repasse da receita arrecadada.
     constraints:
       maxLength: 500
 
