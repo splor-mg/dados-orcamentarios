@@ -6,6 +6,8 @@ dpetl_load:
   repo: dados-ppo-{{year1}}
   level: orgs
   visibility: public
+etl:
+  months: [9]
 
 custom:
   - sources:

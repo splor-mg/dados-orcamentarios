@@ -7,6 +7,8 @@ dpetl_load:
   level: orgs
   visibility: public
   mode: git
+etl:
+  depends_on: [dados_classificadores]
 
 custom:
   - sources:
