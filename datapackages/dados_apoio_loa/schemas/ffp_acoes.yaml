@@ -2,10 +2,17 @@ fields:
   - name: COD_UO
     type: number
     target: uo_cod
+    constraints:
+      required: true
+      minimum: 1000
+      maximum: 9999
 
   - name: ACAO
     type: number
     target: acao_cod
+    constraints:
+      minimum: 1000
+      maximum: 9999
 
   - name: DESCRITIVO_ACAO
     target: acao_desc
