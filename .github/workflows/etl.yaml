@@ -19,154 +19,69 @@ on:
       year:
         description: "[opcional] Ano de exercício:"
         required: false
-        type: choice
-        options:
-          - "2026"
-          - "2025"
-          - "2024"
-          - "2023"
-          - "2022"
+        type: string
 
   schedule:
-    - cron: "0 08 * * 1-5"
+    - cron: "0 07 * * 1-5"
 
 permissions:
   actions: read
   contents: read
   issues: write
 
+env:
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  TENANT_ID: ${{ vars.TENANT_ID }}
+  CLIENT_ID: ${{ vars.CLIENT_ID }}
+  CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+  BO_AUTH: ${{ vars.BO_AUTH }}
+  BO_BASE_URL: ${{ vars.BO_BASE_URL }}
+  BO_PASSWORD: ${{ secrets.BO_PASSWORD }}
+  BO_USER: ${{ secrets.BO_USER }}
+  BO_VERIFY_SSL: ${{ vars.BO_VERIFY_SSL }}
+  BOCLI_MAX_REQUESTS_PER_MINUTE: ${{ vars.BOCLI_MAX_REQUESTS_PER_MINUTE }}
+  BOCLI_REQUEST_DELAY: ${{ vars.BOCLI_REQUEST_DELAY }}
+  BOCLI_NETWORK_RETRIES: ${{ vars.BOCLI_NETWORK_RETRIES }}
+  ANONYMIZE_SECRET_KEY: ${{ secrets.ANONYMIZE_SECRET_KEY }}
+  GH_APP_ID: ${{ secrets.GH_APP_ID }}
+  GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+
 jobs:
   all:
     runs-on: self-hosted
+    env:
+      ETL_PACKAGE: ${{ inputs.package != 'todos' && inputs.package || '' }}
+      YEAR: ${{ inputs.year }}
     outputs:
       divergent_years: ${{ steps.etl.outputs.divergent_years }}
     steps:
-      - name: Set current date and time
-        id: date_step
-        run: |
-          echo "now=$(date +'%Y-%m-%dT%H:%M:%S')" >> $GITHUB_OUTPUT
-
-      - name: Get job ID
-        id: job_id
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          JOB_ID=$(gh api \
-            /repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs \
-            --jq '.jobs[0].id')
-          echo "job_id=$JOB_ID" >> "$GITHUB_OUTPUT"
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ secrets.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          owner: splor-mg
-          repositories: |
-            dados-orcamentarios
-            bo-cli
-
       - name: Checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
 
-      - name: Configure git to use App token for private repos
-        run: |
-          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/.gitconfig" >> "$GITHUB_ENV"
-          git config --file "$RUNNER_TEMP/.gitconfig" url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
-
-      - name: Setup Python
-        id: setup-python
-        uses: actions/setup-python@v5
+      - name: Setup
+        uses: ./.github/setup
         with:
-          python-version: '3.13'
-
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-          virtualenvs-path: .venv
-          installer-parallel: true
-
-      - name: Load cached venv
-        id: cached-poetry-dependencies
-        uses: actions/cache@v4
-        with:
-          path: .venv
-          key: venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/poetry.lock') }}
-
-      - name: Install dependencies
-        if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: poetry install --no-interaction
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Run etl process
         id: etl
-        env:
-          ETL_PACKAGE: ${{ inputs.package != 'todos' && inputs.package || '' }}
-          EVENT_NAME: ${{ github.event_name }}
-          YEAR: ${{ inputs.year }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          TENANT_ID: ${{ vars.TENANT_ID }}
-          CLIENT_ID: ${{ vars.CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
-          BO_AUTH: ${{ vars.BO_AUTH }}
-          BO_BASE_URL: ${{ vars.BO_BASE_URL }}
-          BO_PASSWORD: ${{ secrets.BO_PASSWORD }}
-          BO_USER: ${{ secrets.BO_USER }}
-          BO_VERIFY_SSL: ${{ vars.BO_VERIFY_SSL }}
-          BOCLI_MAX_REQUESTS_PER_MINUTE: ${{ vars.BOCLI_MAX_REQUESTS_PER_MINUTE }}
-          BOCLI_REQUEST_DELAY: ${{ vars.BOCLI_REQUEST_DELAY }}
-          BOCLI_NETWORK_RETRIES: ${{ vars.BOCLI_NETWORK_RETRIES }}
-          ANONYMIZE_SECRET_KEY: ${{ secrets.ANONYMIZE_SECRET_KEY }}
-          GH_APP_ID: ${{ secrets.GH_APP_ID }}
-          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
         run: |
           source .venv/bin/activate
-          if [ -n "$ETL_PACKAGE" ]; then
-            export ETL_DESCRIPTOR="-d datapackages/$ETL_PACKAGE/datapackage.yaml"
-
-          elif [ "$EVENT_NAME" = "schedule" ] && [ "$(date +%m)" != "09" ]; then
-            for raw in datapackages/*/raw_datapackage.yaml; do
-              package=$(dirname "$raw")
-              name=$(basename "$package")
-              if [ "$name" != "dados_ppo" ] && [ "$name" != "dados_apoio_loa" ]; then
-                ETL_DESCRIPTOR="$ETL_DESCRIPTOR -d $package/datapackage.yaml"
-              fi
-            done
-            export ETL_DESCRIPTOR
-          fi
-
+          export ETL_DESCRIPTOR=$(python3 src/select_packages.py)
           python3 src/check_siafi.py --save-snapshot
           task etl
           divergent_years=$(python3 src/check_siafi.py)
           echo "divergent_years=$(echo "$divergent_years" | jq -cR 'split(" ")')" >> "$GITHUB_OUTPUT"
 
-      - name: Commit updated package options
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/etl.yaml
-          git diff --cached --quiet || (git commit -m "chore: update etl package options" && git push)
-
-      - name: Render failure issue body
+      - name: Failure notification
         if: failure()
-        env:
-          JOB_ID: ${{ steps.job_id.outputs.job_id }}
-        run: |
-          envsubst '${GITHUB_REPOSITORY} ${GITHUB_RUN_ID} ${JOB_ID}' \
-            < .github/etl_failure.md > .github/etl_failure.rendered.md
-
-      - name: Workflow failure notification
-        uses: peter-evans/create-issue-from-file@v6
-        if: failure()
+        uses: ./.github/failure
         with:
-          title: ETL workflow failed on ${{ steps.date_step.outputs.now }}
-          labels: bug
-          content-filepath: .github/etl_failure.rendered.md
+          job-name: all
+          title: ETL workflow failed
 
   siafi:
     name: dados_siafi ${{ matrix.year }}
@@ -178,100 +93,30 @@ jobs:
       max-parallel: 1
       matrix:
         year: ${{ fromJSON(needs.all.outputs.divergent_years) }}
+    env:
+      ETL_PACKAGE: dados_siafi
+      YEAR: ${{ matrix.year }}
     steps:
-      - name: Set current date and time
-        id: date_step
-        run: |
-          echo "now=$(date +'%Y-%m-%dT%H:%M:%S')" >> $GITHUB_OUTPUT
-
-      - name: Get job ID
-        id: job_id
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          JOB_ID=$(gh api \
-            /repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs \
-            --jq '.jobs[] | select(.name == "dados_siafi ${{ matrix.year }}") | .id')
-          echo "job_id=$JOB_ID" >> "$GITHUB_OUTPUT"
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ secrets.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          owner: splor-mg
-          repositories: |
-            dados-orcamentarios
-            bo-cli
-
       - name: Checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
 
-      - name: Configure git to use App token for private repos
-        run: |
-          echo "GIT_CONFIG_GLOBAL=$RUNNER_TEMP/.gitconfig" >> "$GITHUB_ENV"
-          git config --file "$RUNNER_TEMP/.gitconfig" url."https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/".insteadOf "https://github.com/"
-
-      - name: Setup Python
-        id: setup-python
-        uses: actions/setup-python@v5
+      - name: Setup
+        uses: ./.github/setup
         with:
-          python-version: '3.13'
-
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-          virtualenvs-path: .venv
-          installer-parallel: true
-
-      - name: Load cached venv
-        id: cached-poetry-dependencies
-        uses: actions/cache@v4
-        with:
-          path: .venv
-          key: venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/poetry.lock') }}
-
-      - name: Install dependencies
-        if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: poetry install --no-interaction
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Run etl process
-        env:
-          ETL_DESCRIPTOR: -d datapackages/dados_siafi/datapackage.yaml
-          YEAR: ${{ matrix.year }}
-          BO_AUTH: ${{ vars.BO_AUTH }}
-          BO_BASE_URL: ${{ vars.BO_BASE_URL }}
-          BO_PASSWORD: ${{ secrets.BO_PASSWORD }}
-          BO_USER: ${{ secrets.BO_USER }}
-          BO_VERIFY_SSL: ${{ vars.BO_VERIFY_SSL }}
-          BOCLI_MAX_REQUESTS_PER_MINUTE: ${{ vars.BOCLI_MAX_REQUESTS_PER_MINUTE }}
-          BOCLI_REQUEST_DELAY: ${{ vars.BOCLI_REQUEST_DELAY }}
-          BOCLI_NETWORK_RETRIES: ${{ vars.BOCLI_NETWORK_RETRIES }}
-          ANONYMIZE_SECRET_KEY: ${{ secrets.ANONYMIZE_SECRET_KEY }}
-          GH_APP_ID: ${{ secrets.GH_APP_ID }}
-          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
         run: |
           source .venv/bin/activate
+          export ETL_DESCRIPTOR=$(python3 src/select_packages.py)
           task etl
 
-      - name: Render failure issue body
+      - name: Failure notification
         if: failure()
-        env:
-          JOB_ID: ${{ steps.job_id.outputs.job_id }}
-        run: |
-          envsubst '${GITHUB_REPOSITORY} ${GITHUB_RUN_ID} ${JOB_ID}' \
-            < .github/etl_failure.md > .github/etl_failure.rendered.md
-
-      - name: Workflow failure notification
-        uses: peter-evans/create-issue-from-file@v6
-        if: failure()
+        uses: ./.github/failure
         with:
-          title: ETL dados_siafi ${{ matrix.year }} failed on ${{ steps.date_step.outputs.now }}
-          labels: bug
-          content-filepath: .github/etl_failure.rendered.md
+          job-name: dados_siafi ${{ matrix.year }}
+          title: ETL dados_siafi ${{ matrix.year }} failed
