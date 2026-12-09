@@ -22,7 +22,7 @@ resources:
       mode: sharepoint
       site: https://cecad365.sharepoint.com/sites/SPLOR/
       drive: Documentos
-      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/demonstrativo_despesas_obrigatorias.csv
+      item: General/@dcppn/00- DCPPN 2027/PPAG e LOA 2027/Dados para Volumes/demonstrativo_despesas_obrigatorias_v1.csv
     dpetl_transform:
       format: csv
 
