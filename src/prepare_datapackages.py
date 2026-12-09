@@ -60,6 +60,11 @@ def build_descriptors(source, output_name, fields):
         package.custom.pop('etl', None)
 
         missing = apply_fields(package, fields, previous)
+
+        for resource in package.resources:
+            schema = resource.schema.to_descriptor()
+            resource.schema = Schema.from_descriptor(schema)
+
         if missing:
             print(f'[WARNING] {descriptor}: {len(missing)} field name(s) '
                   f'not found in fields.yaml: {", ".join(missing)}')
