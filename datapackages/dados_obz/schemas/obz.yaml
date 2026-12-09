@@ -1,0 +1,138 @@
+# Colunas de data_raw/obz.csv, compilado por src/obz.py a partir da aba
+# BASE OBZ das planilhas das unidades. `ano` e `uo_cod` são criados pelo
+# script; as demais têm o nome do cabeçalho da planilha.
+#
+# A validação do extract é feita sobre o dado bruto, antes de `replace` e
+# `compute`: tipos e restrições aqui precisam aceitar os valores brutos.
+fields:
+  - name: ano
+
+  - name: uo_cod
+
+  - name: UNIDADE ORÇAMENTÁRIA
+    target: uo_sigla
+    constraints:
+      required: true
+
+  - name: N2
+    target: n2
+
+  - name: SUB SIGLA
+    target: subsigla
+
+  - name: N3
+    target: n3
+
+  # "705 - APOIO ÀS POLÍTICAS PÚBLICAS" -> programa_cod 705 e programa_desc.
+  # O replace padroniza o separador ("104- ", "4443 – ", "4242 ESTUDOS")
+  - name: PROGRAMA
+    target: programa
+    replace: {'\s+': ' ', '^\s*(\d+)\s*[-–]?\s*': '\1 - '}
+    compute:
+      programa_cod: "programa.split(' - ', 1)[0].lstrip('0') or '0' if programa[:1].isdigit() else ''"
+      programa_desc: "programa.split(' - ', 1)[-1] if programa[:1].isdigit() else programa"
+
+  - name: AÇÃO
+    target: acao
+    replace: {'\s+': ' ', '^\s*(\d+)\s*[-–]?\s*': '\1 - '}
+    compute:
+      acao_cod: "acao.split(' - ', 1)[0].lstrip('0') or '0' if acao[:1].isdigit() else ''"
+      acao_desc: "acao.split(' - ', 1)[-1] if acao[:1].isdigit() else acao"
+
+  - name: ELEMENTO_ITEM
+    target: elemento_item
+    replace: {'\s+': ' ', '^\s*(\d+)\s*[-–]?\s*': '\1 - '}
+    compute:
+      elemento_item_cod: "elemento_item.split(' - ', 1)[0].lstrip('0') or '0' if elemento_item[:1].isdigit() else ''"
+      elemento_item_desc: "elemento_item.split(' - ', 1)[-1] if elemento_item[:1].isdigit() else elemento_item"
+
+  - name: Agrupamento
+    target: agrupamento
+
+  - name: GRUPO
+    target: grupo
+    replace: {'\s+': ' ', '^\s*(\d+)\s*[-–]?\s*': '\1 - '}
+    compute:
+      grupo_cod: "grupo.split(' - ', 1)[0] if grupo[:1].isdigit() else ''"
+      grupo_desc: "grupo.split(' - ', 1)[-1] if grupo[:1].isdigit() else grupo"
+
+  # "10.1" -> fonte_cod 10 e ipu_cod 1; "10 - Recursos do Tesouro" -> 10
+  - name: FONTE
+    target: fonte
+    replace: {'^\s*(\d+(\.\d+)?)\s*[-–].*$': '\1'}
+    compute:
+      fonte_cod: "fonte.split('.')[0]"
+      ipu_cod: "fonte.split('.')[1] if '.' in fonte else ''"
+
+  - name: DESCRIÇÃO DO ITEM
+    target: descricao_do_item
+
+  - name: NOVO?
+    target: is_new
+    type: boolean
+    trueValues: ['true', 'SIM', 'Sim', 'sim']
+    falseValues: ['false', 'NÃO', 'Não', 'não', 'NAO', 'Nao', 'nao']
+    replace: {'(?i)^sim$': 'true', '(?i)^n[aã]o$': 'false'}
+
+  - name: PREMISSA VOLUME
+    target: premissa_volume
+
+  - name: VOLUME
+    target: volume
+    type: number
+
+  - name: PREMISSA DE PREÇO
+    target: premissa_de_preco
+
+  - name: PREÇO UNITÁRIO
+    target: vlr_unitario_item
+    type: number
+
+  - name: FREQUÊNCIA PAGAMENTO
+    target: freq_pagamento
+    type: number
+
+  - name: VALOR TOTAL ITEM
+    target: vlr_total_item
+    type: number
+    constraints:
+      required: true
+
+  - name: CLASSIFICAÇÃO CENÁRIO
+    target: classificacao_cenario
+    replace: {'(?i)^limiar$': 'LIMIAR', '(?i)^incremental$': 'INCREMENTAL'}
+    constraints:
+      required: true
+      pattern: '(?i:limiar|incremental)'
+
+  - name: DESCRIÇÃO DO CENÁRIO
+    target: descricao_do_cenario
+
+  - name: RISCO DE NÃO FAZER
+    target: risco_de_nao_fazer
+
+  - name: BENEFICIO AO FAZER
+    target: beneficio_ao_fazer
+
+  - name: PRIORIDADE N3
+    target: prioridade_n3
+    type: integer
+
+  - name: PRIORIDADE N2
+    target: prioridade_n2
+    type: integer
+
+  - name: PRIORIDADE N1
+    target: prioridade_n1
+    type: integer
+
+  - name: PARECER DCMEFO
+    target: parecer_dcmefo
+    type: number
+
+  - name: DELIBERAÇÃO COFIN
+    target: deliberacao_cofin
+    type: number
+    constraints:
+      minimum: 0
+      maximum: 10
