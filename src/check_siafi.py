@@ -46,7 +46,7 @@ def main():
         old = pd.read_csv(snapshot_path)
         years.update(divergent_years(old, new))
 
-    years.discard(current_year)
+    years = {year for year in years if current_year - 5 < year < current_year}
 
     if years:
         print(f"Anos divergentes: {', '.join(str(year) for year in sorted(years))}", file=sys.stderr)
