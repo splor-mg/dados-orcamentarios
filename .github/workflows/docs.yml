@@ -75,7 +75,7 @@ jobs:
         run: poetry install --no-interaction --with docs --no-root
 
       - name: Build site
-        run: poetry run task build
+        run: poetry run task docs
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
