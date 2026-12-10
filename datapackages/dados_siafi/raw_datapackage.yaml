@@ -10,20 +10,21 @@ dpetl_load:
 etl:
   depends_on: [dados_classificadores]
 
-custom:
-  - sources:
-    - id: relatorios
-      source: https://github.com/splor-mg/regras-orcamentarias-mg/tree/main/rules/DCAF/relatorios
-  - flows:
-    - id: receita
-      description: "regras para aplicação nos recursos: receita"
-      rules:
-        - is_asps_rec
-        - is_impostos
-    - id: despesa
-      description: "regras para aplicação nos recursos: execucao, cota, credito"
-      rules:
-        - is_asps_desp
+dpetl_transform:
+  custom:
+    - sources:
+      - id: relatorios
+        source: https://github.com/splor-mg/regras-orcamentarias-mg/tree/main/rules/DCAF/relatorios
+    - flows:
+      - id: receita
+        description: "regras para aplicação nos recursos: receita"
+        rules:
+          - is_asps_rec
+          - is_impostos
+      - id: despesa
+        description: "regras para aplicação nos recursos: execucao, cota, credito"
+        rules:
+          - is_asps_desp
 
 resources:
   - name: alteracoes_orcamentarias
