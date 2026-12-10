@@ -28,7 +28,7 @@ resources:
     dpetl_extract:
       mode: cli
       arguments:
-        - bo export dados_siafi/current/alteracoes_orcamentarias -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/alteracoes_orcamentarias.csv
+        - bo export dados_siafi/{{current}}/alteracoes_orcamentarias -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/alteracoes_orcamentarias.csv
 # --8<-- [end:raw_datapackage]
 
 # --8<-- [start:datapackage]

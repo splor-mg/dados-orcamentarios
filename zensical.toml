@@ -14,8 +14,7 @@ nav = [
   { "Tasks" = [
     { "Resumo" = "tasks/tasks.md" },
     { "Pre Extract" = [
-      { "Workflow" = "tasks/pre_extract/workflow.md" },
-      { "Yaml" = "tasks/pre_extract/yaml.md" },
+      { "Build" = "tasks/pre_extract/build.md" },
       { "Bocache" = "tasks/pre_extract/bocache.md" },
     ] },
     { "Extract" = "tasks/extract.md" },

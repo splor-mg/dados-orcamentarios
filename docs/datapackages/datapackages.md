@@ -7,9 +7,10 @@ Datapackages atuais em `datapackages/`.
 | [dados_classificadores](classificadores.md) | Tabelas auxiliares de classificadores. | `dados-classificadores` |
 | [dados_siafi](siafi.md) | Dados anuais do SIAFI. | `dados-siafi-{{year0}}` |
 | [dados_check_siafi](siafi.md#auditoria-do-siafi) | Validador do dados_siafi. | `dados-check-siafi` |
-| [dados_siad](siad.md) | Dados anuais do SIAD. | `dados-siad-{{year0}}` |
+| [dados_siad](siad.md) | Dados de execução do SIAD. | `dados-siad` |
 | [dados_aux_contratos](siad.md) | Tabelas auxiliares de contratos do SIAD. | `dados-aux-contratos` |
-| [dados_ppo](ppo.md) | Dados do PPO (atualizado manualmente). | `dados-ppo-{{year1}}` |
+| [dados_ppo](ppo.md) | Dados do PPO (roda em setembro). | `dados-ppo-{{year1}}` |
+| dados_apoio_loa | Tabelas de apoio aos volumes da LOA (roda em setembro). | `dados-apoio-loa` |
 
 ## Adicionando um datapackage
 
@@ -35,6 +36,9 @@ Datapackages atuais em `datapackages/`.
       repo: datapackage-name
       level: orgs
       visibility: public
+    etl:           # opcional
+      months: [9]  # meses em que roda no agendamento
+      depends_on: [dados_classificadores]  # pacotes que devem rodar antes
 
     resources:
       - name: table_name
@@ -54,6 +58,6 @@ Datapackages atuais em `datapackages/`.
 
 3. Se algum campo ainda não existir, inclua-o no `datapackages/fields.yaml`.
 
-    - Rode [`task yaml`](../tasks/pre_extract/yaml.md) para conferir se está tudo ok.
+    - Rode [`task build`](../tasks/pre_extract/build.md) para conferir se está tudo ok.
 
-Na próxima execução da [`task workflow`](../tasks/pre_extract/workflow.md), o novo datapackage aparece nas opções do ETL.
+4. Inclua o novo datapackage na lista `options` do input `package`, no `.github/workflows/etl.yaml`, para que ele apareça nas opções do **Run workflow**.

@@ -2,7 +2,7 @@
 
 A etapa de **extract** baixa os dados brutos para a pasta `data_raw/` de cada datapackage.
 
-Ela é precedida pela `task pre_extract`, que roda [`workflow`](pre_extract/workflow.md), [`yaml`](pre_extract/yaml.md) e [`bocache`](pre_extract/bocache.md).
+Ela é precedida pela `task pre_extract`, que roda [`build`](pre_extract/build.md) e [`bocache`](pre_extract/bocache.md).
 
 ## task extract
 

@@ -5,7 +5,8 @@ Cada datapackage tem sua própria pasta em `datapackages/`:
 ```text
 dados-orcamentarios/
 ├── .github/workflows/
-│   └── etl.yaml                   # ETL diário
+│   ├── etl.yaml                   # ETL diário
+│   └── docs.yml                   # site da documentação
 ├── datapackages/
 │   ├── fields.yaml                # metadado compartilhado dos campos
 │   ├── dados_siafi/
@@ -40,11 +41,9 @@ flowchart TB
     E -- "task load" --> F
 ```
 
-1. `pre_extract`: roda três tasks, para preparar o que o `extract` precisa:
+1. `pre_extract`: roda duas tasks, para preparar o que o `extract` precisa:
 
-    - [`workflow`](tasks/pre_extract/workflow.md): atualiza as opções de datapackage e ano do `etl.yaml`.
-
-    - [`yaml`](tasks/pre_extract/yaml.md): gera o `datapackage.yaml` a partir do `raw_datapackage.yaml`.
+    - [`build`](tasks/pre_extract/build.md): gera o `datapackage.yaml` a partir do `raw_datapackage.yaml`.
 
     - [`bocache`](tasks/pre_extract/bocache.md): cria o cache do `bocli`.
 
