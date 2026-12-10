@@ -14,9 +14,9 @@ Cada ano tem seu repositório (`dados-siafi-2026`, `dados-siafi-2025`...), com o
 
 ## SIAFI histórico
 
-Para um ano fora do banco atual (`ano <= ano de hoje - 5`), a [task `yaml`](../tasks/pre_extract/yaml.md):
+Para um ano fora do banco atual (`ano <= ano de hoje - 5`), a [task `build`](../tasks/pre_extract/build.md):
 
-- troca `/current/` por `/previous/` nos comandos `bo export`;
+- troca o placeholder `{{current}}` por `previous` nos comandos `bo export`;
 - remove os campos marcados com `previous: false` nos schemas, que não existem no histórico.
 
 ## `dados_check_siafi`
@@ -25,20 +25,24 @@ Para um ano fora do banco atual (`ano <= ano de hoje - 5`), a [task `yaml`](../t
 
 ## Como o workflow usa
 
-Depois do `task etl`, quando o workflow roda todos os packages (ou só o `dados_check_siafi`), ele executa `src/check_siafi.py`:
+Quando o workflow roda todos os packages (ou só o `dados_check_siafi`), ele executa o `src/check_siafi.py` em duas etapas:
 
-1. Para cada CSV de `datapackages/dados_check_siafi/data/`, baixa a versão publicada em `dados-check-siafi` (`raw.githubusercontent.com`). Se não existe, o recurso é ignorado.
-2. Soma as colunas numéricas por `ano`, nas duas versões, e compara. Um ano é **divergente** se alguma soma difere em mais de 0,01.
-3. Descarta o ano atual (que já é atualizado pelo ETL normal) e imprime os anos divergentes.
+1. Antes do `task etl`, com `--save-snapshot`: baixa a versão publicada de cada recurso em `dados-check-siafi` (`raw.githubusercontent.com`) para `datapackages/dados_check_siafi/data_snapshot/`.
+2. Depois do `task etl`: compara cada CSV de `datapackages/dados_check_siafi/data/` com a sua versão em `data_snapshot/`. Se não existe, o recurso é ignorado.
+    - Soma as colunas numéricas por `ano`, nas duas versões, e compara só os anos presentes nas duas. Um ano é **divergente** se alguma soma difere em mais de 0,01.
+    - Descarta o ano atual (que já é atualizado pelo ETL normal) e os anos do histórico (`ano <= ano de hoje - 5`), e imprime os anos divergentes.
 
-Para cada ano divergente, o workflow roda de novo o `task etl` só para o `dados_siafi`, com `YEAR=<ano>`, o que atualiza o `dados-siafi-<ano>`.
+Para cada ano divergente, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_siafi`, com `YEAR=<ano>`, o que atualiza o `dados-siafi-<ano>`.
 
-```bash
+```yaml
 # trecho do etl.yaml
-divergent_years=$(python3 src/check_siafi.py)
-for year in $divergent_years; do
-  export ETL_DESCRIPTOR="-d datapackages/dados_siafi/datapackage.yaml"
-  export YEAR="$year"
-  task etl
-done
+- name: Run etl process
+  id: etl
+  run: |
+    source .venv/bin/activate
+    export ETL_DESCRIPTOR=$(python3 src/select_packages.py)
+    python3 src/check_siafi.py --save-snapshot
+    task etl
+    divergent_years=$(python3 src/check_siafi.py)
+    echo "divergent_years=$(echo "$divergent_years" | jq -cR 'split(" ")')" >> "$GITHUB_OUTPUT"
 ```

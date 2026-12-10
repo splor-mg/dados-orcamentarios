@@ -1,6 +1,6 @@
 # task pre_load
 
-Executa o script `src/build_datapackage.py datapackage.json`, que sobrescreve o `datapackage.json` gerado pelo `dpetl transform`
+Executa o script `src/prepare_datapackages.py load`, que sobrescreve o `datapackage.json` gerado pelo `dpetl transform`
 
 Ela é precedida pela [`task transform`](transform.md) e sempre roda antes da [`task load`](load.md).
 
