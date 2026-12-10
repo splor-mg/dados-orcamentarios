@@ -22,7 +22,7 @@ fields:
     target: uo_financiadora_cod
     join:
       path: datapackages/dados_classificadores/data/uo.csv
-      columns: {uo_fin_nome: uo_nome}
+      columns: {uo_financiadora_nome: uo_nome}
       key: uo_cod
       by: {ano: ano}
 
