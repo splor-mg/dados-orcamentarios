@@ -1,48 +1,92 @@
+{% raw %}
 # dados_siafi
 
-Os dados vêm do banco atual do SIAFI, filtrados pelo ano (`-p "Ano de Exercício={{year0}}"`). O ano é o atual, ou o da variável `YEAR` (veja [Auditoria do SIAFI](#auditoria-do-siafi)).
+Dados anuais do Sistema Integrado de Administração Financeira (SIAFI).
 
-# Auditoria do SIAFI
+Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`.
 
-O SIAFI muda retroativamente: valores de anos anteriores podem ser corrigidos depois que o ano acabou. Este fluxo detecta esses anos e republica os dados deles.
+## Extract
 
-## Banco atual e histórico
+As consultas em `dados_siafi/` do [BO](https://www.bicorporativo.mg.gov.br/BOE/BI/) são exportadas para `data_raw/` pelo [bo-cli](https://github.com/splor-mg/bo-cli), no modo `cli`.
 
-O "banco atual" do SIAFI é uma janela deslizante de **5 anos** (hoje 2022 a 2026). A cada virada de ano ela se desloca (em 2027 passa a ser 2023 a 2027), e o ano mais antigo sai do atual e vai para o **histórico**.
-
-Cada ano tem seu repositório (`dados-siafi-2026`, `dados-siafi-2025`...), com o datapackage `dados_siafi` do ano correspondente.
-
-## SIAFI histórico
-
-Para um ano fora do banco atual (`ano <= ano de hoje - 5`), a [task `build`](../tasks/pre_extract/build.md):
-
-- troca o placeholder `{{current}}` por `previous` nos comandos `bo export`;
-- remove os campos marcados com `previous: false` nos schemas, que não existem no histórico.
-
-## `dados_check_siafi`
-
-É um datapackage de validação: tem as consultas (`alteracoes_orcamentarias`, `cota`, `credito`, `execucao`, `execucao_alem_credito`, `receita`, `restos_pagar` e `restos_pagar_folha`) sem filtro de ano (cobrem todo o banco atual), e é publicado em `dados-check-siafi`, com `data/*.csv` e `datapackage.json`.
-
-## Como o workflow usa
-
-Quando o workflow roda todos os packages (ou só o `dados_check_siafi`), ele executa o `src/check_siafi.py` em duas etapas:
-
-1. Antes do `task etl`, com `--save-snapshot`: baixa a versão publicada de cada recurso em `dados-check-siafi` (`raw.githubusercontent.com`) para `datapackages/dados_check_siafi/data_snapshot/`.
-2. Depois do `task etl`: compara cada CSV de `datapackages/dados_check_siafi/data/` com a sua versão em `data_snapshot/`. Se não existe, o recurso é ignorado.
-    - Soma as colunas numéricas por `ano`, nas duas versões, e compara só os anos presentes nas duas. Um ano é **divergente** se alguma soma difere em mais de 0,01.
-    - Descarta o ano atual (que já é atualizado pelo ETL normal) e os anos do histórico (`ano <= ano de hoje - 5`), e imprime os anos divergentes.
-
-Para cada ano divergente, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_siafi`, com `YEAR=<ano>`, o que atualiza o `dados-siafi-<ano>`.
+Elas ficam nas subpastas `current` (banco atual) e `previous` (histórico), e o placeholder `{{current}}` escolhe uma delas conforme o ano (veja [SIAFI histórico](check_siafi/#siafi-histórico)):
 
 ```yaml
-# trecho do etl.yaml
-- name: Run etl process
-  id: etl
-  run: |
-    source .venv/bin/activate
-    export ETL_DESCRIPTOR=$(python3 src/select_packages.py)
-    python3 src/check_siafi.py --save-snapshot
-    task etl
-    divergent_years=$(python3 src/check_siafi.py)
-    echo "divergent_years=$(echo "$divergent_years" | jq -cR 'split(" ")')" >> "$GITHUB_OUTPUT"
+resources:
+  - name: execucao
+    type: table
+    path: data_raw/execucao.csv
+    scheme: file
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: schemas/execucao.yaml
+    dpetl_extract:
+      mode: cli
+      arguments:
+        - bo export dados_siafi/{{current}}/execucao -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/execucao.csv
 ```
+
+Os dados são filtrados pelo ano de exercício, que é o ano atual ou o valor definido na variável `YEAR` (veja os [placeholders](../tasks/pre_extract/build.md#placeholders)).
+
+Apenas os recursos `restos_pagar` e `restos_pagar_folha` sempre usam a subpasta `current`, pois a base atual possui os dados de todos os anos.
+
+### Parâmetro do ano
+
+Para o `-p "Ano de Exercício={{year0}}"` funcionar, o filtro da consulta no BO precisa ser um **prompt** com o mesmo nome do parâmetro.
+
+Adicione o filtro `Ano de Exercício`, escolha a opção `Prompt` e escreva o nome `Ano de Exercício`:
+
+![Filtro Ano de Exercício configurado como Prompt na consulta do BO](../assets/prompt_ano_exercicio.png)
+
+## Transform
+
+As colunas são renomeadas conforme o `target` de cada campo no schema.
+
+Em seguida, o `join` adiciona as descrições dos códigos, a partir dos arquivos do `dados_classificadores`. Como a descrição de um código pode mudar de um ano para outro, esses arquivos são filtrados pelo ano de exercício.
+
+Nos recursos `execucao` e `restos_pagar`, o `join` também adiciona a razão social do credor, a partir da `razao_social` do `dados_classificadores`.
+
+Depois, o `anonymize` criptografa os CPFs do campo `cnpj_cpf_formatado`, sem alterar os CNPJs.
+
+Por fim, o `dpetl` envia o resultado ao `zendt` (`stdin: true`), que aplica as regras do fluxo `despesa` (ou `receita`) e grava o arquivo compactado em `data/`:
+
+```yaml
+    dpetl_transform:
+      cli:
+        stdin: true
+        arguments:
+          - zendt flow despesa -o datapackages/dados_siafi/data/execucao.csv.gz
+```
+
+As regras do `zendt` ficam em `dpetl_transform.custom`, no nível do pacote, e o dpetl as repassa ao comando como variáveis de ambiente:
+
+```yaml
+dpetl_transform:
+  custom:
+    - sources:
+      - id: relatorios
+        source: https://github.com/splor-mg/regras-orcamentarias-mg/tree/main/rules/DCAF/relatorios
+    - flows:
+      - id: receita
+        rules:
+          - is_asps_rec
+          - is_impostos
+      - id: despesa
+        rules:
+          - is_asps_desp
+```
+
+## Load
+
+O nome do repositório de destino leva o ano de referência (`{{year0}}`), então cada ano tem o seu (`dados-siafi-2026`, `dados-siafi-2025`...). O `mode: git` envia os arquivos por um clone temporário, o que permite arquivos grandes, acima de 100 MB, com Git LFS:
+
+```yaml
+dpetl_load:
+  owner: splor-mg
+  repo: dados-siafi-{{year0}}
+  level: orgs
+  visibility: public
+  mode: git
+```
+{% endraw %}

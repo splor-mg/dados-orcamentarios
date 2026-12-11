@@ -2,15 +2,18 @@
 
 Datapackages atuais em `datapackages/`.
 
+{% raw %}
 | Datapackage | Conteúdo | Publicado em |
 | --- | --- | --- |
+| [dados_apoio_loa](apoio_loa.md) | Tabelas de apoio aos volumes da LOA e PPAG (roda em setembro). | `dados-apoio-loa` |
+| [dados_aux_contratos](aux_contratos.md) | Tabelas auxiliares de contratos do SIAD. | `dados-aux-contratos` |
+| [dados_check_siafi](check_siafi.md) | Validador do dados_siafi. | `dados-check-siafi` |
 | [dados_classificadores](classificadores.md) | Tabelas auxiliares de classificadores. | `dados-classificadores` |
-| [dados_siafi](siafi.md) | Dados anuais do SIAFI. | `dados-siafi-{{year0}}` |
-| [dados_check_siafi](siafi.md#auditoria-do-siafi) | Validador do dados_siafi. | `dados-check-siafi` |
+| [dados_fonte_80_95](fonte_80_95.md) | Usado no volume 7 da LOA (manual). | `dados-fonte-80-95` |
+| [dados_ppo](ppo.md) | Dados do PPO usados nos volumes da LOA e PPAG (roda em setembro). | `dados-ppo-{{year1}}` |
 | [dados_siad](siad.md) | Dados de execução do SIAD. | `dados-siad` |
-| [dados_aux_contratos](siad.md) | Tabelas auxiliares de contratos do SIAD. | `dados-aux-contratos` |
-| [dados_ppo](ppo.md) | Dados do PPO (roda em setembro). | `dados-ppo-{{year1}}` |
-| dados_apoio_loa | Tabelas de apoio aos volumes da LOA (roda em setembro). | `dados-apoio-loa` |
+| [dados_siafi](siafi.md) | Dados anuais do SIAFI. | `dados-siafi-{{year0}}` |
+{% endraw %}
 
 ## Adicionando um datapackage
 
@@ -36,11 +39,11 @@ Datapackages atuais em `datapackages/`.
       repo: datapackage-name
       level: orgs
       visibility: public
-    etl:           # opcional
-      months: [9]  # meses em que roda no agendamento
-      depends_on: [dados_classificadores]  # pacotes que devem rodar antes
+    etl:                        # opcional
+      months: [1, 2, 3, 4, 5]   # meses em que roda no agendamento
+      depends_on: [dados_name]  # pacotes que devem rodar antes
 
-    resources:
+    resources:                  # exemplo de arquivo em .csv
       - name: table_name
         type: table
         path: data_raw/table_name.csv
@@ -53,11 +56,22 @@ Datapackages atuais em `datapackages/`.
           mode:
         dpetl_transform:
           format:
+
       - ...
     ```
 
-3. Se algum campo ainda não existir, inclua-o no `datapackages/fields.yaml`.
+3. Crie o schema de cada recurso em `schemas/`, com o `name` de cada coluna da origem e, para renomeá-la, o `target`:
+
+    ```yaml
+    fields:
+      - name: column_name
+        target: column_name_new
+
+      - ...
+    ```
+
+4. Se algum campo ainda não existir, inclua-o no `datapackages/fields.yaml`.
 
     - Rode [`task build`](../tasks/pre_extract/build.md) para conferir se está tudo ok.
 
-4. Inclua o novo datapackage na lista `options` do input `package`, no `.github/workflows/etl.yaml`, para que ele apareça nas opções do **Run workflow**.
+5. Inclua o novo datapackage na lista `options` do input `package`, no `.github/workflows/etl.yaml`, para que ele apareça nas opções do **Run workflow**.

@@ -24,10 +24,14 @@ nav = [
   ] },
   { "Datapackages" = [
     { "Resumo" = "datapackages/datapackages.md" },
+    { "Apoio LOA" = "datapackages/apoio_loa.md" },
+    { "Check SIAFI" = "datapackages/check_siafi.md" },
+    { "Contratos" = "datapackages/aux_contratos.md" },
     { "Classificadores" = "datapackages/classificadores.md" },
-    { "SIAFI" = "datapackages/siafi.md" },
+    { "Fonte 80 e 95 (LOA)" = "datapackages/fonte_80_95.md" },
+    { "PPO (LOA)" = "datapackages/ppo.md" },
     { "SIAD" = "datapackages/siad.md" },
-    { "PPO" = "datapackages/ppo.md" },
+    { "SIAFI" = "datapackages/siafi.md" },
   ] },
   { "Workflow" = "workflow.md" },
 ]

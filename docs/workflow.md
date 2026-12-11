@@ -28,7 +28,7 @@ O job `all`:
 
     - Se um `year` foi escolhido, os placeholders dos descriptors usam esse ano. Caso contrário, usa o ano atual.
 
-4. Roda o ETL (**`task etl`**), entre as duas etapas do `src/check_siafi.py`, que procura os anos do SIAFI com dados alterados (veja [Auditoria do SIAFI](datapackages/siafi.md#auditoria-do-siafi)).
+4. Roda o ETL (**`task etl`**), entre as duas etapas do `src/check_siafi.py`, que procura os anos do SIAFI com dados alterados (veja [Check SIAFI](datapackages/check_siafi.md)).
 
 O job `siafi` roda só se houver anos divergentes: para cada um, roda o `task etl` do `dados_siafi` com `YEAR=<ano>`, um ano por vez.
 
@@ -43,7 +43,7 @@ Configuradas em **Settings → Secrets and variables → Actions** do repositór
 | `BO_USER`, `BO_PASSWORD` | secret | acesso ao BusinessObjects (`bocli`) |
 | `BO_AUTH`, `BO_BASE_URL`, `BO_VERIFY_SSL` | variável | conexão com o BusinessObjects (`bocli`) |
 | `BOCLI_MAX_REQUESTS_PER_MINUTE`, `BOCLI_REQUEST_DELAY`, `BOCLI_NETWORK_RETRIES` | variável | limite de requisições, intervalo e tentativas do `bocli` |
-| `ANONYMIZE_SECRET_KEY` | secret | chave da anonimização `aes_siv` ([Transform](tasks/transform.md#anonimizacao)) |
+| `ANONYMIZE_SECRET_KEY` | secret | chave da anonimização `aes_siv` |
 | `GH_APP_ID`, `GH_APP_PRIVATE_KEY` | secret | GitHub App: token do workflow e autenticação do `dpetl load` |
 
 Para rodar localmente, defina as mesmas variáveis em um arquivo `.env`.

@@ -4,49 +4,47 @@ Executa o script `src/prepare_datapackages.py extract`, que gera o `datapackage.
 
 ## fields.yaml
 
-O script usa o arquivo `datapackages/fields.yaml`, que reúne os metadados dos campos (`type, title, description, constraints, anonymize...`), para completar o schema de todos os datapackages.
+O script usa o arquivo `datapackages/fields.yaml`, que reúne os metadados dos campos para completar o schema de todos os datapackages.
 
-O schema de cada recurso só liga o nome da coluna de origem ao nome padronizado, pela propriedade `target`:
+No schema de cada recurso, a ligação com o `fields.yaml` é feita pelo `target` ou pelo `name`:
 
 ```yaml
---8<-- "docs/templates/cnpj_cpf.yaml:schema"
+--8<-- "docs/templates/ano.yaml:schema"
 ```
 
 O `fields.yaml` traz o restante da definição do campo:
 
 ```yaml
---8<-- "docs/templates/cnpj_cpf.yaml:fields"
+--8<-- "docs/templates/ano.yaml:fields"
 ```
 
-Ao gerar o `datapackage.yaml`, o campo completo é copiado de `fields.yaml` e o nome original da coluna é mantido:
+No `datapackage.yaml`, o campo é completado com as propriedades do `fields.yaml`, sem alterar as do schema:
 
 ```yaml
---8<-- "docs/templates/cnpj_cpf.yaml:datapackage"
+--8<-- "docs/templates/ano.yaml:datapackage"
 ```
 
-Caso o target do schema não tenha um correspondente no name do `fields.yaml`, é gerado um aviso, como:
-
-`[WARNING] datapackages/dados_ppo/raw_datapackage.yaml: 1 field name(s) not found in fields.yaml: classificacao_excluido`
+Caso não encontre um correspondente no `name` do `fields.yaml`, é gerado um aviso, como: `[WARNING] datapackages/dados_siafi/raw_datapackage.yaml: 1 field name(s) not found in fields.yaml: ano`
 
 > **Nota**: para manter o `fields.yaml` organizado, a ordenação dos campos por nome pode ser feita com `python src/sort_fields.py`.
 
 ## Placeholders
 
-O script também substitui os placeholders (`{{date}},  {{year0}} ...`), usando o ano atual ou a variável de ambiente `YEAR`.
+O script substitui os placeholders escritos no `raw_datapackage.yaml`.
 
-No `raw_datapackage.yaml`, é possível usar:
+{% raw %}
+- `{{date}}`: data de hoje, no formato `AAAA-MM-DD`.
 
-- `{{date}}`: data de hoje (`AAAA-MM-DD`).
+- `{{year0}}`, `{{year1}}`...: o ano de referência (ano atual ou variável `YEAR`) somado ao número. Com `YEAR=2002`, `{{year0}}` vira `2002` e `{{year1}}`, `2003`.
 
-- `{{year0}}, {{year1}}...`: o ano de referência somado ao número (`year0` = o próprio ano, `year1` = ano seguinte...).
-
-- `{{current}}`: `current` para o banco atual do SIAFI, ou `previous` para o histórico (veja abaixo).
+- `{{current}}`: vira `current` ou `previous`, conforme o ano de referência (veja a seção abaixo).
+{% endraw %}
 
 ## SIAFI
 
-Para lidar especificamente com o universo **histórico do SIAFI**, quando o ano está fora do banco atual (`ano <= ano de hoje - 5`), o placeholder `{{current}}` vira `previous` no `bo export`. Caso contrário, vira `current`.
+Para lidar com o universo **histórico do SIAFI**, quando o ano de referência é de 5 anos atrás ou mais, o `{{current}}` vira `previous` no `bo export`, e nos anos mais recentes vira apenas `current`.
 
-Além disso, nos schemas, é possível definir um campo com o parâmetro `previous: false`, para removê-lo do descriptor quando o campo não existe no histórico.
+Além disso, nos schemas, é possível informar `previous: false` em um campo para removê-lo do datapackage, caso ele não exista na base histórica.
 
 No exemplo, o `raw_datapackage.yaml` do `dados_siafi` é processado com `YEAR=2002 task build`:
 
