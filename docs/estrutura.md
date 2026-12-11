@@ -5,20 +5,20 @@ Cada datapackage tem sua própria pasta em `datapackages/`:
 ```text
 dados-orcamentarios/
 ├── .github/workflows/
-│   ├── etl.yaml                   # ETL diário
-│   └── docs.yml                   # site da documentação
+│   ├── etl.yaml                  # ETL diário
+│   └── docs.yml                  # site da documentação
 ├── datapackages/
-│   ├── fields.yaml                # metadado compartilhado dos campos
+│   ├── fields.yaml               # metadado compartilhado dos campos
 │   ├── dados_siafi/
-│   │   ├── raw_datapackage.yaml   # descriptor "bruto", editável
+│   │   ├── raw_datapackage.yaml  # descriptor "bruto", editável
 │   │   ├── schemas/
-│   │   │   ├── receita.yaml       # um schema por recurso
+│   │   │   ├── receita.yaml      # um schema por recurso
 │   │   │   └── ...
-│   │   ├── data_raw/              # dados brutos (extract)
-│   │   └── data/                  # dados processados (transform)
+│   │   ├── data_raw/             # dados brutos (extract)
+│   │   └── data/                 # dados processados (transform)
 │   └── ...
-├── src/                           # scripts das tasks
-└── pyproject.toml                 # tasks (taskipy)
+├── src/                          # scripts das tasks
+└── pyproject.toml                # tasks (taskipy)
 ```
 
 ## O fluxo do ETL

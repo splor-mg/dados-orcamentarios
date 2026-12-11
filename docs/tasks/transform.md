@@ -6,51 +6,39 @@ Ela é precedida pela [`task extract`](extract.md).
 
 ## task transform
 
-Executa o comando `dpetl $ETL_DESCRIPTOR --no-validate transform`, que roda o `dpetl transform`, mas sem fazer a validação do descriptor.
+Executa o comando `dpetl $ETL_DESCRIPTOR --no-validate transform`, que roda o `dpetl transform` sem validar cada recurso depois de transformado.
 
-O `dpetl transform` é responsável por:
+Para cada recurso, o `dpetl transform`:
 
-- Converter cada recurso para uma tabela e gravar em `data/`.
+- Transforma os campos, como renomear (`target`), adicionar colunas (`join`) e anonimizar (`anonymize`).
 
-- Renomear os campos que têm `target`.
+- Grava um único arquivo em `data/` (padrão `csv.gz`).
 
-- Anonimizar os campos que têm `anonymize`.
+- Se o recurso tiver `cli`, executa os comandos em seguida.
 
-- Gerar o `datapackage.json`.
+- Atualiza os metadados do recurso para refletir o arquivo transformado.
+
+No fim, gera o `datapackage.json`.
 
 ??? note "Por que --no-validate?"
-    Quando um recurso usa o modo cli do transform, o datapackage.json gerado reinfere os metadados, uma vez que a mudança feita pelo cli é imprevisível para o dpetl, e o .yaml estará desatualizado.
+    Quando um recurso usa o modo cli do transform, o dpetl atualiza os metadados do recurso a partir do arquivo gerado pelo comando.
 
-    Com isso, os parâmetros validadores (`constraints`) são adicionados ao .json depois, na task [pre_load](pre_load.md).
+    Com isso, as colunas novas ficam só com os campos inferidos, sem descrição e `constraints`, que são completados depois, na task [pre_load](pre_load.md).
 
-    Então, o transform não deve validar o descriptor. A validação acontece no load, com `--validate-before`.
+    Então, o transform não deve validar os recursos. A validação acontece no load, com `--validate-before`.
 
-### Opções de saída
+O transform é configurado no `raw_datapackage.yaml`, pela propriedade `dpetl_transform` do recurso e pelas propriedades dos campos do schema.
 
-Em `dpetl_transform`, pode-se definir:
-
-  - **path**: (padrão `data`)
-
-  - **format**: (padrão `csv.gz`, um csv compactado com gzip)
-
-  - **encoding**: (padrão `utf-8`)
-
-  - **delimiter**: (padrão `,`).
-
-### Anonimização
-
-No `fields.yaml`, a propriedade `anonymize` define como o campo é anonimizado.
-
-No exemplo, o CPF (11 dígitos) é cifrado com `aes_siv`, e o CNPJ, que não passa pelo `filter`, fica como está:
+Por exemplo, no `datapackage.yaml`, o campo mantém o `name` original, para passar na validação do extract, e o `target` traz o nome para o qual ele será renomeado:
 
 ```yaml
---8<-- "docs/templates/cnpj_cpf.yaml:fields"
+--8<-- "docs/templates/ano.yaml:datapackage"
 ```
 
-Este método usa a chave da variável de ambiente `ANONYMIZE_SECRET_KEY`, que pode ser gerada com:
+O transform lê esse descriptor, renomeia a coluna e retorna o `datapackage.json` com o campo usando o novo nome e sem o `target`:
 
-```bash
-dpetl transform keygen
+```json
+--8<-- "docs/templates/ano.yaml:json"
 ```
 
-Há outras opções de anonimização, com máscara ou `sha256`. Veja a [documentação do dpetl](https://splor-mg.github.io/dpetl/transform/).
+Os outros casos são exemplificados na página de cada datapackage. Para todas as opções, consulte a [documentação do dpetl](https://splor-mg.github.io/dpetl/transform/).

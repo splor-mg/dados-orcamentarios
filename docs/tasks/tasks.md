@@ -2,10 +2,6 @@
 
 As tasks ficam no `pyproject.toml` via [taskipy](https://github.com/taskipy/taskipy).
 
-Com o ambiente virtual ativado, execute `task list`, para listar todas elas.
-
-## Processo ETL
-
 | Task | Executa | O que faz |
 | --- | --- | --- |
 | [`build`](pre_extract/build.md) | `python src/prepare_datapackages.py extract` | Gera o `datapackage.yaml` a partir do `raw_datapackage.yaml`. |
@@ -17,10 +13,9 @@ Com o ambiente virtual ativado, execute `task list`, para listar todas elas.
 | [`load`](load.md) | `dpetl --validate-before load` | Publica os dados no repositório do datapackage (`dpetl load`). |
 | `etl` | `task extract && task transform && task load` | Roda `extract`, `transform` e `load`. |
 
-> **Nota**: o taskipy executa automaticamente as tasks com prefixo `pre_` antes da task principal.
-Logo, `task extract` roda `pre_extract` e `task load` roda `pre_load`.
+> **Nota**: o taskipy roda automaticamente a task `pre_<nome>` antes de `<nome>`. Por exemplo, `task extract` executa `pre_extract` primeiro.
 
-### Variável `ETL_DESCRIPTOR`
+## Variável `ETL_DESCRIPTOR`
 
 As tasks `extract` e `transform` usam `$ETL_DESCRIPTOR` para definir qual pacote terá o processo ETL executado.
 
@@ -31,13 +26,3 @@ ETL_DESCRIPTOR="-d datapackages/dados_classificadores/datapackage.yaml" task etl
 Se estiver vazia, o `dpetl` processa todos os `datapackages/*/datapackage.yaml`.
 
 > **Nota**: `task load` não usa essa variável, pois ele precisa do `datapackage.json`, que é gerado pelo `dpetl transform`.
-
-## Desenvolvimento
-
-| Task | O que faz |
-| --- | --- |
-| `lint` | Verifica boas práticas em Python (`ruff check`). |
-| `format` | Formata o código (`ruff format`). |
-| `test` | Roda o lint e os testes. |
-| `serve` | Testa o site da documentação localmente (`zensical serve`). |
-| `docs` | Gera o site da documentação em `site/` (`zensical build`). |

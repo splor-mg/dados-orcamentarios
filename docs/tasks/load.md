@@ -24,13 +24,13 @@ O `dpetl load` é responsável por:
 
 > **Nota**: precisa de autenticação, pelo `GH_TOKEN` ou por `GH_APP_ID` + `GH_APP_PRIVATE_KEY`.
 
-### Opções de publicação:
+### Opções de publicação
 
-Em `dpetl_load` (nível do package), pode-se definir:
+Em `dpetl_load` (nível do package), pode-se definir, por exemplo:
 
 - **owner**: usuário ou organização, dono do repositório (obrigatório se `repo` for definido).
 
-- **repo**: nome do repositório de destino (se não definido, publica localmente).
+- **repo**: nome do repositório de destino (se não definido, publica no repositório atual).
 
 - **level**: `user` (usuário; padrão) ou `orgs` (organização).
 
@@ -42,4 +42,4 @@ Exemplo:
 --8<-- "docs/templates/siafi.yaml:dpetl_load"
 ```
 
-Para mais detalhes, consulte a [documentação do dpetl](https://splor-mg.github.io/dpetl/load/).
+Há outras opções, como `target` (Postgres) e `lfs` (arquivos grandes). Veja todas na [documentação do dpetl](https://splor-mg.github.io/dpetl/load/).
