@@ -50,7 +50,7 @@ Além do `dpetl`, _scripts_ auxiliares na pasta `src/` preparam os _descriptors_
 
   3. `load`: atualiza o `datapackage.json` e publica os dados no repositório do pacote.
 
-O processo roda automaticamente de segunda a sexta, pelo _workflow_ `etl.yaml` do GitHub Actions, e também pode ser disparado manualmente.
+O processo roda automaticamente todos os dias, pelo _workflow_ `etl.yaml` do GitHub Actions, e também pode ser disparado manualmente.
 <!-- --8<-- [end:site] -->
 
 ## Documentação
