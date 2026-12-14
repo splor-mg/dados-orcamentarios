@@ -30,7 +30,7 @@ Para isso, utiliza os padrões espeficiados de [Data Package](https://datapackag
 
 ## Como funciona
 
-O **dados-orcamentarios** gerencia os metadados dos pacotes de dados da SPLOR-MG na pasta `datapackages/`. Os dados processados não ficam aqui, e sim no repositório de cada pacote.
+O **dados-orcamentarios** gerencia os metadados dos pacotes de dados da SPLOR-MG na pasta [`datapackages/`](https://github.com/splor-mg/dados-orcamentarios/tree/main/datapackages). Os dados processados não ficam aqui, e sim no repositório de cada pacote.
 
 Cada pacote tem a sua própria pasta, com:
 
@@ -38,11 +38,11 @@ Cada pacote tem a sua própria pasta, com:
 
   - `schemas/`: a lista de todos os campos, para cada recurso.
 
-O arquivo `datapackages/fields.yaml`, compartilhado por todos os pacotes, completa esses campos com descrição e restrições.
+O arquivo [`datapackages/fields.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/fields.yaml), compartilhado por todos os pacotes, completa esses campos com descrição e restrições.
 
 Nos _descriptors_, os parâmetros `dpetl_extract`, `dpetl_transform` e `dpetl_load` configuram como o `dpetl` extrai, transforma e carrega cada recurso.
 
-Além do `dpetl`, _scripts_ auxiliares na pasta `src/` preparam os _descriptors_ antes de cada fase. A ordem de execução está na `task etl`:
+Além do `dpetl`, _scripts_ auxiliares na pasta [`src/`](https://github.com/splor-mg/dados-orcamentarios/tree/main/src) preparam os _descriptors_ antes de cada fase. A ordem de execução está na `task etl`, definida no [`pyproject.toml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/pyproject.toml):
 
   1. `extract`: gera o `datapackage.yaml` a partir do `raw_datapackage.yaml` e baixa os dados brutos.
 
@@ -50,7 +50,7 @@ Além do `dpetl`, _scripts_ auxiliares na pasta `src/` preparam os _descriptors_
 
   3. `load`: atualiza o `datapackage.json` e publica os dados no repositório do pacote.
 
-O processo roda automaticamente todos os dias, pelo _workflow_ `etl.yaml` do GitHub Actions, e também pode ser disparado manualmente.
+O processo roda automaticamente todos os dias, pelo _workflow_ [`etl.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/etl.yaml) do GitHub Actions, e também pode ser disparado manualmente.
 <!-- --8<-- [end:site] -->
 
 ## Documentação

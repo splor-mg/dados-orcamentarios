@@ -1,8 +1,8 @@
-# dados_classificadores
+# [dados_classificadores](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_classificadores/raw_datapackage.yaml)
 
 Tabelas auxiliares de classificadores, como ação, função, programa e unidade orçamentária.
 
-Roda automaticamente pelo workflow `etl.yaml`, antes dos datapackages que dependem dele ([`dados_siad`](siad.md) e [`dados_siafi`](siafi.md)).
+Roda automaticamente pelo [workflow](../workflow.md) `etl.yaml`. Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml), mas sem escolher o ano, pois a consulta não faz esse filtro.
 
 ## Extract
 
@@ -16,7 +16,7 @@ As consultas são montadas como **consulta combinada**, pois ela:
 
 - Ordena as linhas por ano, código e descrição.
 
-Assim, elas são exportadas para `data_raw/` pelo [bo-cli](https://github.com/splor-mg/bo-cli), no modo [`cli`](https://splor-mg.github.io/dpetl/extract/#cli-extractor):
+Assim, elas são exportadas para `data_raw/`, pelo [bo-cli](https://github.com/splor-mg/bo-cli), no modo [`cli`](https://splor-mg.github.io/dpetl/extract/#cli-extractor):
 
 ```yaml
 resources:

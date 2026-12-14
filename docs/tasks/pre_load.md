@@ -1,16 +1,16 @@
 # task pre_load
 
-Executa o script `src/prepare_datapackages.py load`, que sobrescreve o `datapackage.json` gerado pelo `dpetl transform`.
+Executa o script [`src/prepare_datapackages.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/prepare_datapackages.py) com o argumento `load`.
 
-Ela é precedida pela [`task transform`](transform.md) e sempre roda antes da [`task load`](load.md).
+O script sobrescreve o `datapackage.json` gerado pelo `dpetl transform` (veja [`task transform`](transform.md)).
 
-Esse script é necessário quando um recurso usa o modo cli do transform, pois o `datapackage.json` gerado traz só os campos inferidos para as colunas novas.
+É necessário quando um recurso usa o [modo cli](https://splor-mg.github.io/dpetl/transform/#cli) do transform, porque o dpetl infere as colunas criadas pelo cli, que ficam só com nome e tipo.
 
-Portanto, o script usa novamente o `datapackages/fields.yaml` para completar os metadados dos campos.
+Portanto, o script usa novamente o [`datapackages/fields.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/fields.yaml) para completar os metadados dos campos.
 
-> **Nota**: a ligação é feita pelo `name` do campo (e não mais pelo `target`).
+> **Nota**: os campos do `datapackage.json` são ligados ao `fields.yaml` pelo `name`.
 
 ??? note "Por que o dpetl infere os campos?"
-    O dpetl não sabe o que o cli muda no arquivo (e o datapackage.yaml estará desatualizado).
+    O dpetl não sabe o que o cli muda no arquivo, e o `datapackage.yaml` não tem essas mudanças no seu schema.
 
     Por exemplo, caso o cli adicione uma nova coluna, o datapackage.yaml não a prevê no seu schema, então o dpetl infere o campo a partir do arquivo gerado.

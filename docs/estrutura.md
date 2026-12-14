@@ -1,12 +1,12 @@
 # Estrutura do repositório
 
-Cada datapackage tem sua própria pasta em `datapackages/`:
+Cada datapackage tem sua própria pasta em [`datapackages/`](https://github.com/splor-mg/dados-orcamentarios/tree/main/datapackages):
 
 ```text
 dados-orcamentarios/
 ├── .github/workflows/
 │   ├── etl.yaml                  # ETL diário
-│   └── docs.yml                  # site da documentação
+│   └── docs.yaml                 # site da documentação
 ├── datapackages/
 │   ├── fields.yaml               # metadado compartilhado dos campos
 │   ├── dados_siafi/

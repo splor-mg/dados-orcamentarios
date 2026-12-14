@@ -2,7 +2,7 @@
 
 A etapa de **transform** processa os dados brutos da pasta `data_raw/` e escreve os dados transformados na pasta `data/` de cada datapackage.
 
-Ela é precedida pela [`task extract`](extract.md).
+Ela deve ser executada após [`task extract`](extract.md).
 
 ## task transform
 
@@ -14,7 +14,7 @@ Para cada recurso, o `dpetl transform`:
 
 - Grava um único arquivo em `data/` (padrão `csv.gz`).
 
-- Se o recurso tiver `cli`, executa os comandos em seguida.
+- Se o recurso tiver o parâmetro `cli`, executa os comandos em seguida.
 
 - Atualiza os metadados do recurso para refletir o arquivo transformado.
 

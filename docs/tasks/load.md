@@ -28,7 +28,7 @@ O `dpetl load` é responsável por:
 
 Em `dpetl_load` (nível do package), pode-se definir, por exemplo:
 
-- **owner**: usuário ou organização, dono do repositório (obrigatório se `repo` for definido).
+- **owner**: dono do repositório (obrigatório se `repo` for definido).
 
 - **repo**: nome do repositório de destino (se não definido, publica no repositório atual).
 

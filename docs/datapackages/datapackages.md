@@ -1,7 +1,5 @@
 # Datapackages
 
-Datapackages atuais em `datapackages/`.
-
 {% raw %}
 | Datapackage | Conteúdo | Publicado em |
 | --- | --- | --- |
@@ -70,8 +68,8 @@ Datapackages atuais em `datapackages/`.
       - ...
     ```
 
-4. Se algum campo ainda não existir, inclua-o no `datapackages/fields.yaml`.
+4. Se algum campo ainda não existir, inclua-o no [`datapackages/fields.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/fields.yaml).
 
     - Rode [`task build`](../tasks/pre_extract/build.md) para conferir se está tudo ok.
 
-5. Inclua o novo datapackage na lista `options` do input `package`, no `.github/workflows/etl.yaml`, para que ele apareça nas opções do **Run workflow**.
+5. Inclua o novo datapackage na lista `options` do input `package`, no [`.github/workflows/etl.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/etl.yaml), para que ele apareça nas opções do **Run workflow**.

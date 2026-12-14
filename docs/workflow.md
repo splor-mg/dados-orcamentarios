@@ -1,4 +1,4 @@
-O ETL roda no GitHub Actions, pelo workflow `.github/workflows/etl.yaml`.
+O ETL roda no GitHub Actions, pelo workflow [`.github/workflows/etl.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/etl.yaml).
 
 ## Quando roda
 
@@ -18,17 +18,17 @@ O workflow roda em um runner self-hosted, em dois jobs.
 
 O job `all`:
 
-1. Gera o token do **GitHub App**, com acesso aos repositórios `dados-orcamentarios` e `bo-cli`.
+1. Gera o token do **GitHub App**, com acesso aos repositórios [`dados-orcamentarios`](https://github.com/splor-mg/dados-orcamentarios) e [`bo-cli`](https://github.com/splor-mg/bo-cli).
 
 2. Faz o checkout, instala Python, Poetry e as dependências.
 
-3. Define o `ETL_DESCRIPTOR` com o script `src/select_packages.py`, a partir do pacote escolhido.
+3. Define o `ETL_DESCRIPTOR` com o script [`src/select_packages.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/select_packages.py), a partir do pacote escolhido.
 
     - O bloco `etl` de cada `raw_datapackage.yaml` define os meses em que o datapackage roda no agendamento (`months`) e quais datapackages devem rodar antes (`depends_on`).
 
     - Se um `year` foi escolhido, os placeholders dos descriptors usam esse ano. Caso contrário, usa o ano atual.
 
-4. Roda o ETL (**`task etl`**), entre as duas etapas do `src/check_siafi.py`, que procura os anos do SIAFI com dados alterados (veja [Check SIAFI](datapackages/check_siafi.md)).
+4. Roda o ETL (**`task etl`**), entre as duas etapas do [`src/check_siafi.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/check_siafi.py), que procura os anos do SIAFI com dados alterados (veja [Check SIAFI](datapackages/check_siafi.md)).
 
 Já o job `siafi` roda só se houver anos divergentes: para cada um, roda o `task etl` do `dados_siafi` com `YEAR=<ano>`, um ano por vez.
 
@@ -53,7 +53,7 @@ Para rodar localmente, defina as mesmas variáveis em um arquivo `.env`.
 
 ## Documentação
 
-O site é gerado com `task docs` e publicado no GitHub Pages pelo workflow `.github/workflows/docs.yml`, a cada push na `main` ou manualmente.
+O site é gerado com `task docs` e publicado no GitHub Pages pelo workflow [`.github/workflows/docs.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/docs.yaml), a cada push na `main` ou manualmente.
 
 Se o build falhar, o workflow abre uma issue com o label `bug`.
 

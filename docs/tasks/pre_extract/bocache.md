@@ -1,6 +1,6 @@
 # task bocache
 
-Executa o comando `bo cache update` do pacote `bo-cli`, que constrói um cache para armazenar o **ID** e o **caminho** dos objetos do **BusinessObjects**:
+Executa o comando `bo cache update` do pacote [`bo-cli`](https://github.com/splor-mg/bo-cli), que constrói um cache para armazenar o **ID** e o **caminho** dos objetos do [**BusinessObjects**](https://www.bicorporativo.mg.gov.br/BOE/BI/):
 
 - Ao passar o caminho para o `bo export`, ele consegue buscar o ID no cache.
 

@@ -1,8 +1,8 @@
-# dados_apoio_loa
+# [dados_apoio_loa](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_apoio_loa/raw_datapackage.yaml)
 
 Tabelas de apoio à geração dos volumes da [LOA](https://github.com/splor-mg/volumes-loa) e do [PPAG](https://github.com/splor-mg/volumes-ppag).
 
-Roda automaticamente em setembro (`months: [9]`). Também pode ser executado manualmente pelo workflow `etl.yaml`, mas sem escolher o ano, pois ele depende do caminho do arquivo em `item`.
+Roda automaticamente em setembro (`months: [9]`). Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml), mas sem escolher o ano, pois a pasta no SharePoint muda anualmente, e o caminho aponta só para a do exercício atual.
 
 ## Extract
 

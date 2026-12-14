@@ -1,8 +1,8 @@
-# dados_ppo
+# [dados_ppo](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_ppo/raw_datapackage.yaml)
 
-Dados do Portal de Planejamento e Orçamento (PPO-MG), com as tabelas de classificação, orçamento e planejamento, usados nos volumes da [LOA](https://github.com/splor-mg/volumes-loa) e [PPAG](https://github.com/splor-mg/volumes-ppag).
+Dados do [Portal de Planejamento e Orçamento](https://ppo.mg.gov.br/) (PPO-MG), com as tabelas de classificação, orçamento e planejamento, usados nos volumes da [LOA](https://github.com/splor-mg/volumes-loa) e [PPAG](https://github.com/splor-mg/volumes-ppag).
 
-Roda automaticamente em setembro (`months: [9]`). Também pode ser executado manualmente pelo workflow `etl.yaml`, mas sem escolher o ano, pois ainda não há base histórica disponível.
+Roda automaticamente em setembro (`months: [9]`). Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml), mas sem escolher o ano, pois ainda não há base histórica disponível.
 
 ## Extract
 
@@ -23,7 +23,7 @@ resources:
     dpetl_transform: false
 ```
 
-Cada recurso usa a consulta `sql/<nome do recurso>.sql`:
+Cada recurso usa a consulta [`sql/<nome do recurso>.sql`](https://github.com/splor-mg/dados-orcamentarios/tree/main/datapackages/dados_ppo/sql):
 
 ```sql
 SELECT
