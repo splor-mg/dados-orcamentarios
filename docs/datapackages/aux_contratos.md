@@ -2,7 +2,7 @@
 
 Tabela auxiliar que relaciona os processos de compra aos contratos do SIAD, com os valores homologado e atualizado. É utilizada no relatório operacional.
 
-Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`.
+Roda automaticamente pelo workflow `etl.yaml`.
 
 ## Extract
 

@@ -3,7 +3,7 @@
 
 Dados de validação do `dados_siafi`: as mesmas consultas, sem filtro de ano, cobrindo todo o banco atual do SIAFI. O workflow os compara com a versão publicada para detectar anos que mudaram retroativamente e republicá-los.
 
-Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`, junto com os demais datapackages.
+Roda automaticamente pelo workflow `etl.yaml`, junto com os demais datapackages.
 
 ## Extract
 

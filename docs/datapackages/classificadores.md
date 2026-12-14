@@ -2,7 +2,7 @@
 
 Tabelas auxiliares de classificadores, como ação, função, programa e unidade orçamentária.
 
-Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`, antes dos datapackages que dependem dele ([`dados_siad`](siad.md) e [`dados_siafi`](siafi.md)).
+Roda automaticamente pelo workflow `etl.yaml`, antes dos datapackages que dependem dele ([`dados_siad`](siad.md) e [`dados_siafi`](siafi.md)).
 
 ## Extract
 

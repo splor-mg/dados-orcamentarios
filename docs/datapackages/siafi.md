@@ -3,7 +3,7 @@
 
 Dados anuais do Sistema Integrado de Administração Financeira (SIAFI).
 
-Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`.
+Roda automaticamente pelo workflow `etl.yaml`.
 
 ## Extract
 

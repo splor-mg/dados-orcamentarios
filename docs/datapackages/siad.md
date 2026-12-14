@@ -2,7 +2,7 @@
 
 Dados de execução do Portal de Compras (SIAD).
 
-Roda automaticamente de segunda a sexta, pelo workflow `etl.yaml`.
+Roda automaticamente pelo workflow `etl.yaml`.
 
 ## Extract
 
