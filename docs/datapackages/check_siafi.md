@@ -1,13 +1,13 @@
 {% raw %}
-# dados_check_siafi
+# [dados_check_siafi](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_check_siafi/raw_datapackage.yaml)
 
-Dados de validação do `dados_siafi`: as mesmas consultas, sem filtro de ano, cobrindo todo o banco atual do SIAFI. O workflow os compara com a versão publicada para detectar anos que mudaram retroativamente e republicá-los.
+Dados de validação do [`dados_siafi`](siafi.md). O workflow confere se houve alteração retroativa nos valores totais das bases históricas do SIAFI.
 
-Roda automaticamente pelo workflow `etl.yaml`, junto com os demais datapackages.
+Roda automaticamente pelo [workflow](../workflow.md) `etl.yaml`. Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml), mas sem escolher o ano, pois a consulta não faz esse filtro.
 
 ## Extract
 
-As consultas em `dados_check_siafi/current/` do [BO](https://www.bicorporativo.mg.gov.br/BOE/BI/) são exportadas para `data_raw/` pelo [bo-cli](https://github.com/splor-mg/bo-cli), no modo `cli`, sem o parâmetro do ano. Há uma consulta para cada recurso do [`dados_siafi`](siafi.md): `alteracoes_orcamentarias`, `cota`, `credito`, `execucao`, `execucao_alem_credito`, `receita`, `restos_pagar` e `restos_pagar_folha`:
+As consultas em `dados_check_siafi/current/` do [BO](https://www.bicorporativo.mg.gov.br/BOE/BI/) são exportadas para `data_raw/` pelo [bo-cli](https://github.com/splor-mg/bo-cli), no modo `cli`. Há uma consulta para cada recurso do `dados_siafi`.
 
 ```yaml
 resources:
@@ -22,39 +22,29 @@ resources:
 
 ## Transform
 
-Os arquivos são gravados como `csv` em `data/`, sem outras transformações.
+As colunas são renomeadas conforme o `target` de cada campo no schema, e o arquivo é gravado como `csv` em `data/`.
 
 ## Load
 
 O pacote é publicado no repositório `dados-check-siafi`, com os `data/*.csv` e o `datapackage.json`.
 
-## Auditoria do SIAFI
+## Checagem do SIAFI
 
-O SIAFI muda retroativamente: valores de anos anteriores podem ser corrigidos depois que o ano acabou. A auditoria detecta esses anos e republica os dados deles.
+O SIAFI pode ter mudanças retroativas, em que valores de anos anteriores são corrigidos depois que o ano acabou. Para manter os dados atualizados, a checagem detecta esses anos e os republica.
 
-### Banco atual e histórico
+Ela considera só os anos anteriores ainda presentes no banco atual do SIAFI, com os dados dos últimos **5 anos**. A cada virada de ano, essa janela avança, e o ano mais antigo sai do banco atual e vai para o **histórico**.
 
-O "banco atual" do SIAFI é uma janela deslizante de **5 anos** (hoje 2022 a 2026). A cada virada de ano ela se desloca (em 2027 passa a ser 2023 a 2027), e o ano mais antigo sai do atual e vai para o **histórico**.
+> O ano atual não entra na comparação, pois o ETL normal já o atualiza.
 
-Para um ano de referência de 5 anos atrás ou mais, que já está no histórico, a [task `build`](../tasks/pre_extract/build.md):
+### Fluxo
 
-- Troca o placeholder `{{current}}` por `previous` nos comandos `bo export`.
+Para detectar as mudanças, o [workflow](../workflow.md) executa o script [`src/check_siafi.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/check_siafi.py) duas vezes:
 
-- Remove os campos marcados com `previous: false` nos schemas, que não existem no histórico.
+1. Antes da `task etl`, passando a flag `--save-snapshot`, para guardar em `data_snapshot/` a versão mais recente publicada de cada recurso no [`dados-check-siafi`](https://github.com/splor-mg/dados-check-siafi).
 
-### Comparação no workflow
+2. Depois da `task etl`, o script compara essa versão com a nova, somando as colunas por `ano`. Se alguma soma difere, o ano é considerado **divergente**.
 
-Quando o workflow roda todos os datapackages (ou só o `dados_check_siafi`), ele executa o `src/check_siafi.py` em duas etapas:
-
-1. Antes do `task etl`, com `--save-snapshot`: baixa a versão publicada de cada recurso em `dados-check-siafi` para `datapackages/dados_check_siafi/data_snapshot/`.
-
-2. Depois do `task etl`: compara cada CSV de `datapackages/dados_check_siafi/data/` com a sua versão em `data_snapshot/`. Se não existe, o recurso é ignorado.
-
-    - Soma as colunas numéricas por `ano`, nas duas versões, e compara só os anos presentes nas duas. Um ano é **divergente** se alguma soma difere em mais de 0,01.
-
-    - Descarta o ano atual (que já é atualizado pelo ETL normal) e os anos que já estão no histórico, e imprime os anos divergentes.
-
-Para cada ano divergente, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_siafi`, com `YEAR=<ano>`, o que atualiza o `dados-siafi-<ano>`:
+Por fim, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_siafi`, um ano divergente por vez, com `YEAR=<ano>`, e atualiza o `dados-siafi-<ano>`:
 
 ```yaml
 - name: Run etl process

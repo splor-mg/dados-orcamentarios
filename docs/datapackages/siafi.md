@@ -1,9 +1,9 @@
 {% raw %}
-# dados_siafi
+# [dados_siafi](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_siafi/raw_datapackage.yaml)
 
 Dados anuais do Sistema Integrado de Administração Financeira (SIAFI).
 
-Roda automaticamente pelo workflow `etl.yaml`.
+Roda automaticamente pelo [workflow](../workflow.md) `etl.yaml`. Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml).
 
 ## Extract
 

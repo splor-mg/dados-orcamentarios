@@ -1,6 +1,6 @@
-# dados_fonte_80_95
+# [dados_fonte_80_95](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_fonte_80_95/draft_datapackage.yaml)
 
-Orçamento da despesa nas fontes 80 (Acordo de Repactuação do Rio Doce) e 95 (danos advindos de desastres socioambientais), utilizado no volume 7 da LOA.
+Orçamento da despesa nas fontes 80 (Acordo de Repactuação do Rio Doce) e 95 (danos advindos de desastres socioambientais), utilizado no volume 7 da [LOA](https://github.com/splor-mg/volumes-loa).
 
 ## Extract e Transform
 
@@ -24,7 +24,7 @@ resources:
 
 ## Load
 
-Como os dados são preparados manualmente, o descriptor se chama `draft_datapackage.yaml`, para que o pacote não rode automaticamente no workflow `etl.yaml`.
+Como os dados são preparados manualmente, o descriptor se chama `draft_datapackage.yaml`, para que o pacote não rode automaticamente no [workflow](../workflow.md) `etl.yaml`.
 
 Para publicá-lo, ele deve ser renomeado para `raw_datapackage.yaml` antes de rodar o ETL e voltar ao nome original depois:
 

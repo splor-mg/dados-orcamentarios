@@ -1,5 +1,3 @@
-# Extract
-
 A etapa de **extract** baixa os dados brutos para a pasta `data_raw/` de cada datapackage.
 
 Ela é precedida pela `task pre_extract`, que roda [`build`](pre_extract/build.md) e [`bocache`](pre_extract/bocache.md).

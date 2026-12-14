@@ -1,8 +1,8 @@
-# dados_aux_contratos
+# [dados_aux_contratos](https://github.com/splor-mg/dados-orcamentarios/blob/main/datapackages/dados_aux_contratos/raw_datapackage.yaml)
 
 Tabela auxiliar que relaciona os processos de compra aos contratos do SIAD, com os valores homologado e atualizado. É utilizada no relatório operacional.
 
-Roda automaticamente pelo workflow `etl.yaml`.
+Roda automaticamente pelo [workflow](../workflow.md) `etl.yaml`. Também pode ser ativado manualmente no [Actions](https://github.com/splor-mg/dados-orcamentarios/actions/workflows/etl.yaml), mas sem escolher o ano, pois a consulta não faz esse filtro.
 
 ## Extract
 
