@@ -34,6 +34,12 @@ nav = [
     { "SIAFI" = "datapackages/siafi.md" },
   ] },
   { "Workflow" = "workflow.md" },
+  { "API" = [
+    { "Prepare datapackages" = "api/prepare_datapackages.md" },
+    { "Select packages" = "api/select_packages.md" },
+    { "Check SIAFI" = "api/check_siafi.md" },
+    { "Sort fields" = "api/sort_fields.md" },
+  ] },
 ]
 
 [project.theme]
@@ -121,3 +127,14 @@ pymdownx.tilde = {}
 [project.markdown_extensions.zensical.extensions.macros]
 include_dir = "docs/templates"
 on_error_fail = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+heading_level = 2
+members_order = "source"
+show_root_heading = true
+show_root_full_path = false
+show_source = false
