@@ -1,3 +1,6 @@
+"""
+Prepara os descriptors dos datapackages antes do extract ou do load.
+"""
 import argparse
 import os
 import re
@@ -11,14 +14,14 @@ year = int(year_input) if year_input else today.year
 
 
 def replace_placeholders(text, previous):
-    """Replace {{date}}, {{yearN}} and {{current}} in a text."""
+    """Substitui os placeholders de data, ano e current."""
     text = text.replace('{{date}}', today.strftime('%Y-%m-%d'))
     text = re.sub(r'\{\{year(\d+)\}\}', lambda m: str(year + int(m.group(1))), text)
     return text.replace('{{current}}', 'previous' if previous else 'current')
 
 
 def apply_fields(package, fields, previous):
-    """Replace the package fields with the ones in fields.yaml."""
+    """Substitui os campos do pacote pelos do `fields.yaml`."""
     missing = []
 
     for resource in package.resources:
@@ -35,10 +38,7 @@ def apply_fields(package, fields, previous):
                     missing.append(name)
                 continue
 
-            # The schema properties replace the ones in fields.yaml
             descriptor = field.to_descriptor()
-
-            # Frictionless sets 'string' when the schema has no type
             if descriptor['type'] == 'string':
                 del descriptor['type']
 
@@ -53,7 +53,7 @@ def apply_fields(package, fields, previous):
 
 
 def build_descriptors(source, output_name, fields):
-    """Build datapackages/*/<output_name> from datapackages/*/<source>."""
+    """Gera `datapackages/*/<output_name>` a partir de `<source>`."""
     for descriptor in Path('datapackages').glob(f'*/{source}'):
         previous = year <= today.year - 5 and descriptor.parent.name == 'dados_siafi'
         package = Package(descriptor)
@@ -80,6 +80,7 @@ def build_descriptors(source, output_name, fields):
 
 
 def main():
+    """Gera os descriptors da etapa passada como argumento."""
     parser = argparse.ArgumentParser(description='Prepare the datapackages before extract or load.')
     parser.add_argument('step', choices=['extract', 'load'])
     args = parser.parse_args()

@@ -1,3 +1,6 @@
+"""
+Imprime o `ETL_DESCRIPTOR` com os datapackages a executar.
+"""
 import os
 import yaml
 from datetime import date
