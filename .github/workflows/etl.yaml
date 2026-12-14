@@ -22,7 +22,7 @@ on:
         type: string
 
   schedule:
-    - cron: "0 07 * * 1-5"
+    - cron: "13 02 * * *"
 
 permissions:
   actions: read
