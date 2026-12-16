@@ -53,7 +53,7 @@ Para rodar localmente, defina as mesmas variáveis em um arquivo `.env`.
 
 ## Documentação
 
-O site é gerado com `task docs` e publicado no GitHub Pages pelo workflow [`.github/workflows/docs.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/docs.yaml), a cada push na `main` ou manualmente.
+O site é gerado com `task docs` e publicado no GitHub Pages pelo workflow [`.github/workflows/docs.yaml`](https://github.com/splor-mg/dados-orcamentarios/blob/main/.github/workflows/docs.yaml), a cada push na `main` que altere a pasta `docs/`, ou manualmente.
 
 Se o build falhar, o workflow abre uma issue com o label `bug`.
 
