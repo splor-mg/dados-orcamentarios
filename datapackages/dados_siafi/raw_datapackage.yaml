@@ -10,21 +10,21 @@ dpetl_load:
 etl:
   depends_on: [dados_classificadores]
 
-dpetl_transform:
-  custom:
-    - sources:
-      - id: relatorios
-        source: https://github.com/splor-mg/regras-orcamentarias-mg/tree/main/rules/DCAF/relatorios
-    - flows:
-      - id: receita
-        description: "regras para aplicação nos recursos: receita"
-        rules:
-          - is_asps_rec
-          - is_impostos
-      - id: despesa
-        description: "regras para aplicação nos recursos: execucao, cota, credito"
-        rules:
-          - is_asps_desp
+# dpetl_transform:
+#   custom:
+#     - sources:
+#       - id: relatorios
+#         source: https://github.com/splor-mg/regras-orcamentarias-mg/tree/main/rules/DCAF/relatorios
+#     - flows:
+#       - id: receita
+#         description: "regras para aplicação nos recursos: receita"
+#         rules:
+#           - is_asps_rec
+#           - is_impostos
+#       - id: despesa
+#         description: "regras para aplicação nos recursos: execucao, cota, credito"
+#         rules:
+#           - is_asps_desp
 
 resources:
   - name: alteracoes_orcamentarias
@@ -39,11 +39,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/alteracoes_orcamentarias -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/alteracoes_orcamentarias.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/alteracoes_orcamentarias.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/alteracoes_orcamentarias.csv.gz
 
   - name: cota
     type: table
@@ -57,11 +57,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/cota -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/cota.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/cota.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/cota.csv.gz
 
   - name: credito
     type: table
@@ -75,11 +75,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/credito -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/credito.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/credito.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/credito.csv.gz
 
   - name: execucao
     type: table
@@ -93,11 +93,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/execucao -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/execucao.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/execucao.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/execucao.csv.gz
 
   - name: execucao_alem_credito
     type: table
@@ -111,11 +111,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/execucao_alem_credito -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/execucao_alem_credito.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/execucao_alem_credito.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/execucao_alem_credito.csv.gz
 
   - name: receita
     type: table
@@ -129,11 +129,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/{{current}}/receita -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/receita.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow receita -o datapackages/dados_siafi/data/receita.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow receita -o datapackages/dados_siafi/data/receita.csv.gz
 
   - name: restos_pagar
     type: table
@@ -147,11 +147,11 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/current/restos_pagar -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/restos_pagar.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/restos_pagar.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/restos_pagar.csv.gz
 
   - name: restos_pagar_folha
     type: table
@@ -165,8 +165,8 @@ resources:
       mode: cli
       arguments:
         - bo export dados_siafi/current/restos_pagar_folha -q --dp DP0 -p "Ano de Exercício={{year0}}" -o datapackages/dados_siafi/data_raw/restos_pagar_folha.csv
-    dpetl_transform:
-      cli:
-        stdin: true
-        arguments:
-          - zendt flow despesa -o datapackages/dados_siafi/data/restos_pagar_folha.csv.gz
+    # dpetl_transform:
+    #   cli:
+    #     stdin: true
+    #     arguments:
+    #       - zendt flow despesa -o datapackages/dados_siafi/data/restos_pagar_folha.csv.gz
