@@ -389,7 +389,6 @@ fields:
       Código referente à fonte dos recursos financeiros.
       Identifica a origem e natureza dos recursos orçamentários através de código e é utilizada para indicar que espécies de recursos irão financiar as despesas.
     constraints:
-      required: true
       pattern: '^(0|[1-9]\d{0,1})$'
 
   - name: fonte_desc

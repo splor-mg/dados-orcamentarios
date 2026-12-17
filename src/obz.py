@@ -243,11 +243,14 @@ def read_workbook(path):
 
             cells = []
             for name, index in zip(COLUMNS, indexes):
-                text = to_text(None if index is None else row[index])
+                value = None if index is None else row[index]
+                text = to_text(value)
                 if text in EXCEL_ERRORS:
                     errors[name, text] += 1
                     text = ''
-                elif name in NUMERIC and text:
+                # Só células de texto: um número da planilha (1.125) já vem
+                # com ponto decimal e não pode ser lido no formato brasileiro
+                elif name in NUMERIC and isinstance(value, str) and text:
                     text = to_number(text)
                 cells.append(text)
             yield cells
