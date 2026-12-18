@@ -6,10 +6,10 @@ fields:
     target: mes_cod
 
   - name: Publicação Decreto Alteração Orçam
-    target: data_publicacao
+    target: data_publicacao_decreto
 
   - name: Data Registro Doc AlterOrçam
-    target: data_registro
+    target: data_registro_decreto
 
   - name: Decreto Alteração Orçamentária
     target: decreto_num
@@ -25,6 +25,14 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/uo.csv
       columns: {uo_sigla: uo_sigla, uo_nome: uo_nome}
+      by: {ano: ano}
+
+  - name: Unid Orçam Financiadora - Código
+    target: uo_financiadora_cod
+    join:
+      path: datapackages/dados_classificadores/data/uo.csv
+      columns: {uo_financiadora_nome: uo_nome}
+      key: uo_cod
       by: {ano: ano}
 
   - name: Função - Código
@@ -90,13 +98,13 @@ fields:
     target: origem_credito_desc
 
   - name: Valor Suplementação
-    target: vlr_suplementacao
+    target: vl_suplementacao
 
   - name: Valor Anulação Crédito
-    target: vlr_anulacao
+    target: vl_anulacao
 
   - name: Valor Crédito Inicial
-    target: vlr_credito_inicial
+    target: vl_credito_inicial
 
   - name: Valor Crédito Autorizado
-    target: vlr_credito_autorizado
+    target: vl_credito_autorizado

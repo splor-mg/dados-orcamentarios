@@ -6,11 +6,11 @@ fields:
     target: mes_cod
 
   - name: Mês Regularização
-    target: mes_regularizacao
+    target: mes_regularizacao_alem_credito
     previous: false
 
   - name: Mês Registro Doc DespPend
-    target: mes_registro
+    target: mes_registro_alem_credito
 
   - name: Unidade Orçamentária - Código
     target: uo_cod
@@ -77,10 +77,10 @@ fields:
       by: {ano: ano}
 
   - name: Valor Além Crédito
-    target: vlr_alem_credito
+    target: vl_alem_credito
 
   - name: Valor Regularizado
-    target: vlr_regularizado
+    target: vl_alem_credito_regularizado
 
   - name: Valor Anulado
-    target: vlr_anulado
+    target: vl_alem_credito_anulado

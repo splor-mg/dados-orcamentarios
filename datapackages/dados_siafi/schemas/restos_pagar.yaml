@@ -3,7 +3,7 @@ fields:
     target: ano
 
   - name: Ano Origem Restos a Pagar
-    target: ano_rp
+    target: ano_origem_rp
 
   - name: Mês - Numérico
     target: mes_cod
@@ -34,28 +34,28 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/funcao.csv
       columns: {funcao_desc: funcao_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Projeto_Atividade - Código
     target: acao_cod
     join:
       path: datapackages/dados_classificadores/data/acao.csv
       columns: {acao_desc: acao_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Grupo Despesa - Código
     target: grupo_cod
     join:
       path: datapackages/dados_classificadores/data/grupo_categoria.csv
       columns: {grupo_desc: grupo_desc, categoria_cod: categoria_cod, categoria_desc: categoria_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Modalidade Aplicação - Código
     target: modalidade_cod
     join:
       path: datapackages/dados_classificadores/data/modalidade.csv
       columns: {modalidade_desc: modalidade_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Identificador Orçamento - Código
     target: iag_cod
@@ -69,14 +69,14 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/fonte.csv
       columns: {fonte_desc: fonte_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Procedência - Código
     target: ipu_cod
     join:
       path: datapackages/dados_classificadores/data/ipu.csv
       columns: {ipu_desc: ipu_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Elemento origem DEA
     target: elemento_dea_cod
@@ -89,10 +89,10 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/elemento_item.csv
       columns: {elemento_item_desc: elemento_item_desc}
-      by: {ano_rp: ano}
+      by: {ano_origem_rp: ano}
 
   - name: Número Empenho
-    target: num_empenho
+    target: empenho_num
 
   - name: CNPJ_CPF Credor - Formatado
     target: cnpj_cpf_formatado
@@ -109,70 +109,70 @@ fields:
       filter: 'len([c for c in cnpj_cpf_formatado if c.isdigit()]) == 11'
 
   - name: ContratoConvênio Entrada
-    target: num_contrato_entrada
+    target: contrato_entrada_num
 
   - name: ContratoConvênio Saída
-    target: num_contrato_saida
+    target: contrato_saida_num
 
   - name: Número Obra
-    target: num_obra
+    target: obra_num
 
   - name: Número Processo Compra SIAD
-    target: num_processo_compra
+    target: processo_compra_num
 
   - name: Valor Inscrito Não Processado
-    target: vlr_inscrito_rpnp
+    target: vl_inscrito_rpnp
 
   - name: Valor Cancelado Não Processado
-    target: vlr_cancelado_rpnp
+    target: vl_cancelado_rpnp
 
   - name: Valor Restabelecido Não Processado
-    target: vlr_restabelecido_rpnp
+    target: vl_restabelecido_rpnp
 
   - name: Valor Despesa Liquidada
-    target: vlr_despesa_liquidada_rpnp
+    target: vl_liquidado_rpnp
 
   - name: Valor Despesa Liquidada a Pagar
-    target: vlr_despesa_liquidada_pagar
+    target: vl_liquidado_a_pagar
 
   - name: Saldo Restos a Pagar Processado
-    target: vlr_saldo_rpp
+    target: vl_saldo_rpp
 
   - name: Saldo Restos a Pagar Não Processado
-    target: vlr_saldo_rpnp
+    target: vl_saldo_rpnp
 
   - name: Valor Inscrito Processado
-    target: vlr_inscrito_rpp
+    target: vl_inscrito_rpp
 
   - name: Valor Cancelado Processado
-    target: vlr_cancelado_rpp
+    target: vl_cancelado_rpp
 
   - name: Valor Desconto Processado
-    target: vlr_desconto_rpp
+    target: vl_desconto_rpp
 
   - name: Valor Restabelecido Processado
-    target: vlr_restabelecido_rpp
+    target: vl_restabelecido_rpp
 
   - name: Valor Pago Processado
-    target: vlr_pago_rpp
+    target: vl_pago_rpp
 
   - name: Valor Anulação Pagamento Processado
-    target: vlr_anulacao_pagamento_rpp
+    target: vl_anulacao_pagamento_rpp
 
   - name: Valor Retenção Processado
-    target: vlr_retencao_rpp
+    target: vl_retencao_rpp
 
   - name: Valor Anulação Retenção Processado
-    target: vlr_anulacao_retencao_rpp
+    target: vl_anulacao_retencao_rpp
 
   - name: Valor Anulação Pago Antecipado
-    target: vlr_anulacao_pago_antecipado
+    target: vl_anulacao_pago_antecipado
 
   - name: Valor Pago Antecipado Exercício
-    target: vlr_pago_antecipado_exercicio
+    target: vl_pago_antecipado_exercicio
 
   - name: Valor Pago Não Processado
-    target: vlr_pago_rpnp
+    target: vl_pago_rpnp
 
   - name: Valor Retenção Não Processado
-    target: vlr_retencao_rpnp
+    target: vl_retencao_rpnp
