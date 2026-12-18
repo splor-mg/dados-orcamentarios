@@ -23,7 +23,7 @@ resources:
         - name: Ano de Exercício
           target: ano
         - name: Valor Cota Cancelada
-          target: vlr_cota_cancelada
+          target: vl_cota_cancelada
           previous: false
     dpetl_extract:
       mode: cli

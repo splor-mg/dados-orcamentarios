@@ -53,7 +53,7 @@ No exemplo, o [`raw_datapackage.yaml`](https://github.com/splor-mg/dados-orcamen
 --8<-- "docs/templates/siafi.yaml:raw_datapackage"
 ```
 
-Após a execução, os placeholders `{{year0}}` viraram `2002`, o `{{current}}` virou `previous`, e o campo `vlr_cota_cancelada` foi removido.
+Após a execução, os placeholders `{{year0}}` viraram `2002`, o `{{current}}` virou `previous`, e o campo `vl_cota_cancelada` foi removido.
 {% endraw %}
 
 ```yaml
