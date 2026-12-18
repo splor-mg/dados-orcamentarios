@@ -4,7 +4,7 @@ Prepara os descriptors dos datapackages antes do extract ou do load.
 import argparse
 import os
 import re
-from frictionless import Field, Package, Schema
+from frictionless import Field, FrictionlessException, Package, Schema
 from datetime import date
 from pathlib import Path
 
@@ -18,6 +18,17 @@ def replace_placeholders(text, previous):
     text = text.replace('{{date}}', today.strftime('%Y-%m-%d'))
     text = re.sub(r'\{\{year(\d+)\}\}', lambda m: str(year + int(m.group(1))), text)
     return text.replace('{{current}}', 'previous' if previous else 'current')
+
+
+def load(cls, path):
+    """Carrega o `Package` ou `Schema` de `path`, indicando o arquivo em caso de erro."""
+    try:
+        return cls(path)
+    except FrictionlessException as error:
+        reasons = error.reasons or [error.error]
+        messages = '; '.join(reason.message for reason in reasons)
+        error.add_note(f'[ERROR] {path}: {messages}')
+        raise
 
 
 def apply_fields(package, fields, previous):
@@ -56,7 +67,7 @@ def build_descriptors(source, output_name, fields):
     """Gera `datapackages/*/<output_name>` a partir de `<source>`."""
     for descriptor in Path('datapackages').glob(f'*/{source}'):
         previous = year <= today.year - 5 and descriptor.parent.name == 'dados_siafi'
-        package = Package(descriptor)
+        package = load(Package, descriptor)
         package.custom.pop('etl', None)
 
         missing = apply_fields(package, fields, previous)
@@ -85,7 +96,7 @@ def main():
     parser.add_argument('step', choices=['extract', 'load'])
     args = parser.parse_args()
 
-    schema = Schema('datapackages/fields.yaml')
+    schema = load(Schema, 'datapackages/fields.yaml')
     fields = {field.name: field for field in schema.fields}
 
     if args.step == 'extract':
