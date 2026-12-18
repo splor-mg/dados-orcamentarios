@@ -71,6 +71,6 @@ fields:
 
   - name: ipu_desc
 
-  - name: vlr_loa_desp
+  - name: vl_loa_desp
 
   - name: data_cadastro

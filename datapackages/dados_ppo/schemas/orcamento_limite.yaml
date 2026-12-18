@@ -10,7 +10,7 @@ fields:
   - name: categoria_cod
 
   - name: categoria_desc
-  
+
   - name: grupo_cod
 
   - name: grupo_desc
@@ -27,6 +27,6 @@ fields:
 
   - name: ipu_desc
 
-  - name: vlr_limite
+  - name: vl_limite
 
   - name: data_cadastro

@@ -31,8 +31,8 @@ SELECT
     CAST(tb_tab_orcamento_despesa.cod_elemento_despesa AS BIGINT) * 100
         + CAST(tb_tab_item_despesa.cod_item_despesa AS BIGINT) AS elemento_item_cod,
     tb_tab_item_despesa.descricao AS elemento_item_desc,
-    tb_tab_despesa_intraorcamentaria.valor AS vlr_recebido,
-    tb_tab_orcamento_despesa.valor AS vlr_detalhado,
+    tb_tab_despesa_intraorcamentaria.valor AS vl_recebido,
+    tb_tab_orcamento_despesa.valor AS vl_detalhado,
     from_timestamp(CAST(tb_tab_despesa_intraorcamentaria.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_despesa_intraorcamentaria
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_orcamento_despesa

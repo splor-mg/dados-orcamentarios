@@ -23,8 +23,8 @@ SELECT
     classificacao_matriz.base_legal,
     classificacao_matriz.interpretacao,
     tb_tab_orcamento_receita.metodologia_calculo AS metodologia,
-    tb_tab_orcamento_receita.valor_ldo AS vlr_ldo_rec,
-    tb_tab_orcamento_receita.valor_loa AS vlr_loa_rec,
+    tb_tab_orcamento_receita.valor_ldo AS vl_ldo_rec,
+    tb_tab_orcamento_receita.valor_loa AS vl_loa_rec,
     from_timestamp(CAST(tb_tab_orcamento_receita.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_orcamento_receita
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_classificacao_receita

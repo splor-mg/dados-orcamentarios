@@ -8,7 +8,7 @@ SELECT
     tb_tab_unidade_orcamentaria.descricao AS uo_nome,
     CAST(tb_tab_orcamento_receita_investimento.cod_fonte_investimento AS BIGINT) AS fonte_invest_cod,
     tb_tab_fonte_investimento.descricao AS fonte_invest_desc,
-    tb_tab_orcamento_receita_investimento.valor AS vlr_loa_rec_invest,
+    tb_tab_orcamento_receita_investimento.valor AS vl_loa_rec_invest,
     from_timestamp(CAST(tb_tab_orcamento_receita_investimento.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_orcamento_receita_investimento
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_unidade_orcamentaria

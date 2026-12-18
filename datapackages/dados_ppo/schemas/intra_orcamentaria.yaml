@@ -49,8 +49,8 @@ fields:
 
   - name: elemento_item_desc
 
-  - name: vlr_recebido
+  - name: vl_recebido
 
-  - name: vlr_detalhado
+  - name: vl_detalhado
 
   - name: data_cadastro

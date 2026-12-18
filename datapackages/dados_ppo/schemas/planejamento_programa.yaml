@@ -57,12 +57,12 @@ fields:
 
   - name: causas
 
-  - name: vlr_meta_orcamentaria_ano0
+  - name: vl_meta_orcamentaria_ano0
 
-  - name: vlr_meta_orcamentaria_ano1
+  - name: vl_meta_orcamentaria_ano1
 
-  - name: vlr_meta_orcamentaria_ano2
+  - name: vl_meta_orcamentaria_ano2
 
-  - name: vlr_meta_orcamentaria_ano3
+  - name: vl_meta_orcamentaria_ano3
 
   - name: data_cadastro

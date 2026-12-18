@@ -16,7 +16,7 @@ SELECT
     tb_tab_fonte.descricao AS fonte_desc,
     CAST(tb_tab_limite_cota.cod_procedencia AS BIGINT) AS ipu_cod,
     tb_tab_ipu.descricao AS ipu_desc,
-    tb_tab_limite_cota.valor_fixado AS vlr_limite,
+    tb_tab_limite_cota.valor_fixado AS vl_limite,
     from_timestamp(CAST(tb_tab_limite_cota.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_limite_cota
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_unidade_orcamentaria

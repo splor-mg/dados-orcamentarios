@@ -40,7 +40,7 @@ SELECT
     tb_tab_fonte.descricao AS fonte_desc,
     CAST(tb_tab_orcamento_despesa.cod_ipu AS BIGINT) AS ipu_cod,
     tb_tab_ipu.descricao AS ipu_desc,
-    tb_tab_orcamento_despesa.valor AS vlr_loa_desp,
+    tb_tab_orcamento_despesa.valor AS vl_loa_desp,
     from_timestamp(CAST(tb_tab_orcamento_despesa.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_orcamento_despesa
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_item_despesa

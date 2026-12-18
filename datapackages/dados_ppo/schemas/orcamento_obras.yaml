@@ -65,8 +65,8 @@ fields:
 
   - name: municipio_desc
 
-  - name: vlr_tesouro
+  - name: vl_tesouro
 
-  - name: vlr_outros
+  - name: vl_outros
 
   - name: data_cadastro
