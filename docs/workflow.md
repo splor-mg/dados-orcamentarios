@@ -28,9 +28,9 @@ O job `all`:
 
     - Se um `year` foi escolhido, os placeholders dos descriptors usam esse ano. Caso contrário, usa o ano atual.
 
-4. Roda o ETL (**`task etl`**), entre as duas etapas do [`src/check_siafi.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/check_siafi.py), que procura os anos do SIAFI com dados alterados (veja [Check SIAFI](datapackages/check_siafi.md)).
+4. Roda o ETL (**`task extract`**, **`task transform`** e **`task load`**), entre as duas etapas do [`src/check_siafi.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/check_siafi.py), que procura os anos do SIAFI com dados alterados (veja [Check SIAFI](datapackages/check_siafi.md)). Se a extração falhar, o workflow espera 10 segundos e tenta mais uma vez.
 
-Já o job `siafi` roda só se houver anos divergentes: para cada um, roda o `task etl` do `dados_siafi` com `YEAR=<ano>`, um ano por vez.
+Já o job `siafi` roda só se houver anos divergentes: para cada um, roda o ETL do `dados_siafi` com `YEAR=<ano>`, um ano por vez.
 
 Se algo falhar, abre um **issue** com a label `bug` e com o link do log da execução.
 

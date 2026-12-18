@@ -40,11 +40,11 @@ Ela considera só os anos anteriores ainda presentes no banco atual do SIAFI, co
 
 Para detectar as mudanças, o [workflow](../workflow.md) executa o script [`src/check_siafi.py`](https://github.com/splor-mg/dados-orcamentarios/blob/main/src/check_siafi.py) duas vezes:
 
-1. Antes da `task etl`, passando a flag `--save-snapshot`, para guardar em `data_snapshot/` a versão mais recente publicada de cada recurso no [`dados-check-siafi`](https://github.com/splor-mg/dados-check-siafi).
+1. Antes do ETL, passando a flag `--save-snapshot`, para guardar em `data_snapshot/` a versão mais recente publicada de cada recurso no [`dados-check-siafi`](https://github.com/splor-mg/dados-check-siafi).
 
-2. Depois da `task etl`, o script compara essa versão com a nova, somando as colunas por `ano`. Se alguma soma difere, o ano é considerado **divergente**.
+2. Depois do ETL, o script compara essa versão com a nova, somando as colunas por `ano`. Se alguma soma difere, o ano é considerado **divergente**.
 
-Por fim, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_siafi`, um ano divergente por vez, com `YEAR=<ano>`, e atualiza o `dados-siafi-<ano>`:
+Por fim, o job `siafi` do workflow roda de novo o ETL só para o `dados_siafi`, um ano divergente por vez, com `YEAR=<ano>`, e atualiza o `dados-siafi-<ano>`:
 
 ```yaml
 - name: Run etl process
@@ -53,7 +53,9 @@ Por fim, o job `siafi` do workflow roda de novo o `task etl` só para o `dados_s
     source .venv/bin/activate
     export ETL_DESCRIPTOR=$(python3 src/select_packages.py)
     python3 src/check_siafi.py --save-snapshot
-    task etl
+    task extract || (sleep 60 && task extract)
+    task transform
+    task load
     divergent_years=$(python3 src/check_siafi.py)
     echo "divergent_years=$(echo "$divergent_years" | jq -cR 'split(" ")')" >> "$GITHUB_OUTPUT"
 ```
