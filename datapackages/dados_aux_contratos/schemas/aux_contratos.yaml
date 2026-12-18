@@ -6,7 +6,7 @@ fields:
     target: uo_cod
 
   - name: Número Contrato
-    target: num_contrato_saida
+    target: contrato_saida_num
 
   - name: Objeto Contrato
     target: objeto_contrato
@@ -24,13 +24,13 @@ fields:
     target: data_termino_vigencia
 
   - name: Número Processo -  Formatado
-    target: num_processo_compra
+    target: processo_compra_num
 
   - name: Objeto Processo
     target: objeto_processo_compra
 
   - name: Valor Total Homologado
-    target: vlr_total_homologado
+    target: vl_total_homologado
 
   - name: Valor Total Atualizado
-    target: vlr_total_atualizado
+    target: vl_total_atualizado
