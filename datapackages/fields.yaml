@@ -96,7 +96,7 @@ fields:
       required: true
       pattern: '^[1-2]\d{3}$'
 
-  - name: ano_rp
+  - name: ano_origem_rp
     type: string
     title: Ano Origem Restos a Pagar
     description: |
@@ -104,7 +104,7 @@ fields:
     constraints:
       pattern: '^[1-2]\d{3}$'
 
-  - name: ano_rp_folha
+  - name: ano_origem_rp_folha
     type: string
     title: Ano Origem Folha Pagamento
     description: |
@@ -259,7 +259,7 @@ fields:
     constraints:
       maxLength: 500
 
-  - name: data_publicacao
+  - name: data_publicacao_decreto
     type: datetime
     title: Publicação Decreto Alteração Orçamentária
     description: |
@@ -268,7 +268,7 @@ fields:
       minimum: '2002/01/01 00:00:00'
     format: '%Y/%m/%d %H:%M:%S'
 
-  - name: data_registro
+  - name: data_registro_decreto
     type: datetime
     title: Data Registro Documento Alteração Orçamentária
     description: |
@@ -901,7 +901,7 @@ fields:
     constraints:
       pattern: '^([1-9]|1[0-4])$'
 
-  - name: mes_registro
+  - name: mes_registro_alem_credito
     type: string
     title: Mês Registro Documento Despesa Pendente
     description: |
@@ -909,7 +909,7 @@ fields:
     constraints:
       pattern: '^([1-9]|1[0-2])$'
 
-  - name: mes_regularizacao
+  - name: mes_regularizacao_alem_credito
     type: string
     title: Mês Regularização
     description: |
@@ -982,7 +982,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: num_contrato
+  - name: contrato_num
     type: string
     title: Número Contrato
     description: |
@@ -990,7 +990,7 @@ fields:
     constraints:
       pattern: '^\d+$'
 
-  - name: num_contrato_entrada
+  - name: contrato_entrada_num
     type: string
     title: Contrato/Convênio Entrada
     description: |
@@ -998,7 +998,7 @@ fields:
     constraints:
       pattern: '^(0|[1-9]\d{0,6})$'
 
-  - name: num_contrato_saida
+  - name: contrato_saida_num
     type: string
     title: Contrato/Convênio Saída
     description: |
@@ -1006,7 +1006,7 @@ fields:
     constraints:
       pattern: '^(0|[1-9]\d{0,6})$'
 
-  - name: num_empenho
+  - name: empenho_num
     type: string
     title: Número Empenho
     description: |
@@ -1014,7 +1014,7 @@ fields:
     constraints:
       pattern: '^(0|[1-9]\d{0,5})$'
 
-  - name: num_obra
+  - name: obra_num
     type: string
     title: Número Obra
     description: |
@@ -1022,7 +1022,7 @@ fields:
     constraints:
       pattern: '^(0|[1-9]\d{0,6})$'
 
-  - name: num_processo_compra
+  - name: processo_compra_num
     type: string
     title: Número Processo Compra SIAD
     description: |
@@ -1070,15 +1070,6 @@ fields:
       .
     constraints:
       maxLength: 500
-
-  - name: obra_num
-    type: integer
-    title: Obra - Número
-    description: |
-      .
-    constraints:
-      unique: true
-      minimum: 1
 
   - name: obra_quantidade
     type: integer
@@ -1790,7 +1781,7 @@ fields:
     constraints:
       pattern: '^(0|[1-9]\d{0,3})$'
 
-  - name: vlr_alem_credito
+  - name: vl_alem_credito
     type: number
     title: Valor Além Crédito
     description: |
@@ -1798,19 +1789,19 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_anulacao
+  - name: vl_anulacao
     type: number
     title: Valor Anulação Crédito
     description: |
       Valor, em reais, da anulação de crédito na dotação orçamentária.
 
-  - name: vlr_anulacao_pagamento_rpp
+  - name: vl_anulacao_pagamento_rpp
     type: number
     title: Valor Anulação Pagamento Processado
     description: |
       Valor, em reais, da anulação da despesa através da devolução, do Pagamento de restos a pagar processado.
 
-  - name: vlr_anulacao_pago_antecipado
+  - name: vl_anulacao_pago_antecipado
     type: number
     title: Valor Anulação Pago Antecipado
     description: |
@@ -1818,7 +1809,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_anulacao_retencao_rpp
+  - name: vl_anulacao_retencao_rpp
     type: number
     title: Valor Anulação Retenção Processado
     description: |
@@ -1826,7 +1817,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_anulado
+  - name: vl_alem_credito_anulado
     type: number
     title: Valor Anulado
     description: |
@@ -1834,7 +1825,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_anulado_folha
+  - name: vl_anulado_rpp_folha
     type: number
     title: Valor Anulado Folha
     description: |
@@ -1842,7 +1833,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_cancelado_rpnp
+  - name: vl_cancelado_rpnp
     type: number
     title: Valor Cancelado Não Processado
     description: |
@@ -1850,7 +1841,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_cancelado_rpp
+  - name: vl_cancelado_rpp
     type: number
     title: Valor Cancelado Processado
     description: |
@@ -1858,14 +1849,14 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_contabilizado
+  - name: vl_contabilizado
     type: number
     title: Valor Contabilizado
     description: |
       Valor, em reais, da receita orçamentária contabilizada.
       Aparece negativo quando houve cancelamento da receita.
 
-  - name: vlr_cota_anulada
+  - name: vl_cota_anulada
     type: number
     title: Valor Anulação Cota Aprovada
     description: |
@@ -1873,19 +1864,19 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_cota_aprovada
+  - name: vl_cota_aprovada
     type: number
     title: Valor Cota Aprovada
     description: |
       Valor, em reais, da cota aprovada.
 
-  - name: vlr_cota_aprovada_liquida
+  - name: vl_cota_aprovada_liquida
     type: number
     title: Valor Cota Aprovada Líquida
     description: |
       Valor líquido, em reais, da cota aprovada.
 
-  - name: vlr_cota_cancelada
+  - name: vl_cota_cancelada
     type: number
     title: Valor Cota Cancelada
     description: |
@@ -1893,7 +1884,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_cota_descentralizada
+  - name: vl_cota_descentralizada
     type: number
     title: Valor Cota Descentralizada
     description: |
@@ -1901,19 +1892,19 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_credito_autorizado
+  - name: vl_credito_autorizado
     type: number
     title: Valor Crédito Autorizado
     description: |
       Valor total, em reais, correspondente ao somatório dos créditos disponíveis para a execução da despesa.
 
-  - name: vlr_credito_inicial
+  - name: vl_credito_inicial
     type: number
     title: Valor Crédito Inicial
     description: |
       Valor, em reais, do crédito orçamentário aprovado pela Lei Orçamentária.
 
-  - name: vlr_desconto_rpp
+  - name: vl_desconto_rpp
     type: number
     title: Valor Desconto Processado
     description: |
@@ -1922,7 +1913,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_despesa_ano1
+  - name: vl_despesa_ano1
     type: number
     title: Valor Despesa Ano de Referência + 1 (R$)
     description: |
@@ -1930,7 +1921,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_despesa_ano2
+  - name: vl_despesa_ano2
     type: number
     title: Valor Despesa Ano de Referência + 2 (R$)
     description: |
@@ -1938,7 +1929,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_despesa_ano3
+  - name: vl_despesa_ano3
     type: number
     title: Valor Despesa Ano de Referência + 3 (R$)
     description: |
@@ -1946,25 +1937,25 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_despesa_liquidada_pagar
+  - name: vl_liquidado_a_pagar
     type: number
     title: Valor Despesa Liquidada a Pagar
     description: |
       Valor total, em reais, do saldo a pagar.
 
-  - name: vlr_despesa_liquidada_pagar_folha
+  - name: vl_liquidado_a_pagar_rpp_folha
     type: number
     title: Valor Despesa Liquidada a Pagar - Folha
     description: |
       Valor, em reais, do saldo a pagar processado de folha de pagamento.
 
-  - name: vlr_despesa_liquidada_rpnp
+  - name: vl_liquidado_rpnp
     type: number
     title: Valor Despesa Liquidada
     description: |
       Valor total, em reais, da despesa liquidada de resto a pagar não processado, registrada no exercício.
 
-  - name: vlr_detalhado
+  - name: vl_detalhado
     type: number
     title: Valor Detalhado (R$)
     description: |
@@ -1972,19 +1963,19 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_efetivado_ajustado
+  - name: vl_efetivado_ajustado
     type: number
     title: Valor Efetivado Ajustado
     description: |
       Valor, em reais, da receita orçamentária efetivada ajustada.
 
-  - name: vlr_empenhado
+  - name: vl_empenhado
     type: number
     title: Valor Despesa Empenhada
     description: |
       Valor líquido, em reais, da despesa empenhada.
 
-  - name: vlr_inscrito_folha
+  - name: vl_inscrito_rpp_folha
     type: number
     title: Valor Inscrito Folha
     description: |
@@ -1992,7 +1983,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_inscrito_rpnp
+  - name: vl_inscrito_rpnp
     type: number
     title: Valor Inscrito Não Processado
     description: |
@@ -2000,7 +1991,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_inscrito_rpp
+  - name: vl_inscrito_rpp
     type: number
     title: Valor Inscrito Processado
     description: |
@@ -2008,13 +1999,13 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_ldo_rec
+  - name: vl_ldo_rec
     type: number
     title: Valor LDO Receita
     description: |
       .
 
-  - name: vlr_limite
+  - name: vl_limite
     type: number
     title: Valor Limite Ano de Referência (R$)
     description: |
@@ -2022,20 +2013,20 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_liquidado
+  - name: vl_liquidado
     type: number
     title: Valor Despesa Liquidada
     description: |
       Valor total da despesa liquidada, em reais.
 
-  - name: vlr_liquidado_retido
+  - name: vl_liquidado_retido
     type: number
     title: Valor Liquidado Retido
     description: |
       Valor, em reais, referente às retenções - parte da liquidação a favor de terceiros,
       indicado apenas para análise de um documento de liquidação específico.
 
-  - name: vlr_loa_desp
+  - name: vl_loa_desp
     type: number
     title: Valor Proposto Ano
     description: |
@@ -2043,13 +2034,13 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_loa_rec
+  - name: vl_loa_rec
     type: number
     title: Valor LOA Receita
     description: |
       .
 
-  - name: vlr_loa_rec_invest
+  - name: vl_loa_rec_invest
     type: number
     title: Valor LOA Receita - Investimento
     description: |
@@ -2057,55 +2048,55 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_meta_fisica_ano0
+  - name: vl_meta_fisica_ano0
     type: number
     title: Previsão Física Ano de Referência
     description: |
       .
 
-  - name: vlr_meta_fisica_ano1
+  - name: vl_meta_fisica_ano1
     type: number
     title: Previsão Física Ano de Referência + 1
     description: |
       .
 
-  - name: vlr_meta_fisica_ano2
+  - name: vl_meta_fisica_ano2
     type: number
     title: Previsão Física Ano de Referência + 2
     description: |
       .
 
-  - name: vlr_meta_fisica_ano3
+  - name: vl_meta_fisica_ano3
     type: number
     title: Previsão Física Ano de Referência + 3
     description: |
       .
 
-  - name: vlr_meta_orcamentaria_ano0
+  - name: vl_meta_orcamentaria_ano0
     type: number
     title: Previsão Orçamentária Ano de Referência
     description: |
       .
 
-  - name: vlr_meta_orcamentaria_ano1
+  - name: vl_meta_orcamentaria_ano1
     type: number
     title: Previsão Orçamentária Ano de Referência + 1
     description: |
       .
 
-  - name: vlr_meta_orcamentaria_ano2
+  - name: vl_meta_orcamentaria_ano2
     type: number
     title: Previsão Orçamentária Ano de Referência + 2
     description: |
       .
 
-  - name: vlr_meta_orcamentaria_ano3
+  - name: vl_meta_orcamentaria_ano3
     type: number
     title: Previsão Orçamentária Ano de Referência + 3
     description: |
       .
 
-  - name: vlr_outros
+  - name: vl_outros
     type: number
     title: Valor Outros Ano de Referência (R$)
     description: |
@@ -2113,7 +2104,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_pago_antecipado_exercicio
+  - name: vl_pago_antecipado_exercicio
     type: number
     title: Valor Pago Antecipado Exercício
     description: |
@@ -2121,40 +2112,40 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_pago_financeiro
+  - name: vl_pago_financeiro
     type: number
     title: Valor Pago Financeiro
     description: |
       Valor referente aos pagamentos efetuados através de movimentações bancárias, escriturais e apropriação contábil da despesa.
       Esse cálculo não inclui valor de anulação de despesa paga.
 
-  - name: vlr_pago_folha
+  - name: vl_pago_rpp_folha
     type: number
     title: Valor Pago Folha
     description: |
       Valor pago, em reais, referente a valor inscrito processado de folha de pagamento, total ou parcial.
 
-  - name: vlr_pago_orcamentario
+  - name: vl_pago_orcamentario
     type: number
     title: Valor Pago Orçamentário
     description: |
       Valor pago, por empenho.
 
-  - name: vlr_pago_rpnp
+  - name: vl_pago_rpnp
     type: number
     title: Valor Pago Não Processado
     description: |
       Valor pago, em reais, referente a valor inscrito não processado, total ou parcial.
       Atenção: não considera os valores pagos de retenção/consignação.
 
-  - name: vlr_pago_rpp
+  - name: vl_pago_rpp
     type: number
     title: Valor Pago Processado
     description: |
       Valor pago, em reais, referente a valor inscrito processado, total ou parcial.
       Atenção: não considera os valores pagos de retenção/consignação.
 
-  - name: vlr_percentual_ano1
+  - name: vl_percentual_ano1
     type: number
     title: Percentual Despesa Ano de Referência + 1 (%)
     description: |
@@ -2163,7 +2154,7 @@ fields:
       minimum: 0
       maximum: 100
 
-  - name: vlr_percentual_ano2
+  - name: vl_percentual_ano2
     type: number
     title: Percentual Despesa Ano de Referência + 2 (%)
     description: |
@@ -2172,7 +2163,7 @@ fields:
       minimum: 0
       maximum: 100
 
-  - name: vlr_percentual_ano3
+  - name: vl_percentual_ano3
     type: number
     title: Percentual Despesa Ano de Referência + 3 (%)
     description: |
@@ -2181,25 +2172,25 @@ fields:
       minimum: 0
       maximum: 100
 
-  - name: vlr_previsto_adicional
+  - name: vl_previsto_adicional
     type: number
     title: Valor Previsto Adicional
     description: |
       Valor, em reais, da previsão adicional da receita.
 
-  - name: vlr_previsto_atualizado
+  - name: vl_previsto_atualizado
     type: number
     title: Valor Previsto Atualizado
     description: |
       Valor, em reais, da previsão atualizada da receita.
 
-  - name: vlr_previsto_inicial
+  - name: vl_previsto_inicial
     type: number
     title: Valor Previsto Inicial
     description: |
       Valor, em reais, da previsão inicial da receita.
 
-  - name: vlr_recebido
+  - name: vl_recebido
     type: number
     title: Valor Distribuído (R$)
     description: |
@@ -2207,7 +2198,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_regularizado
+  - name: vl_alem_credito_regularizado
     type: number
     title: Valor Regularizado
     description: |
@@ -2215,7 +2206,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_repasse
+  - name: vl_repasse
     type: number
     title: Valor Repassado
     description: |
@@ -2223,7 +2214,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_restabelecido_rpnp
+  - name: vl_restabelecido_rpnp
     type: number
     title: Valor Restabelecido Não Processado
     description: |
@@ -2231,7 +2222,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_restabelecido_rpp
+  - name: vl_restabelecido_rpp
     type: number
     title: Valor Restabelecido Processado
     description: |
@@ -2239,37 +2230,37 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_retencao_rpnp
+  - name: vl_retencao_rpnp
     type: number
     title: Valor Retenção Não Processado
     description: |
       Valor, em reais, de Restos a Pagar não processado de Ordem de Pagamento.
 
-  - name: vlr_retencao_rpp
+  - name: vl_retencao_rpp
     type: number
     title: Valor Retenção Processado
     description: |
       Valor restabelecido, em reais, de despesa liquidada inscrita, cancelada anteriormente.
 
-  - name: vlr_saldo_rpnp
+  - name: vl_saldo_rpnp
     type: number
     title: Saldo Restos a Pagar Não Processado
     description: |
       Valor, em reais, de saldo a liquidar de empenhos inscritos em Restos a Pagar não processado.
 
-  - name: vlr_saldo_rpp
+  - name: vl_saldo_rpp
     type: number
     title: Saldo Restos a Pagar Processado
     description: |
       Valor, em reais, de saldo a pagar de despesa liquidada inscrita em Restos a Pagar processado.
 
-  - name: vlr_suplementacao
+  - name: vl_suplementacao
     type: number
     title: Valor Suplementação
     description: |
       Valor, em reais, destinado a reforço de dotação orçamentária.
 
-  - name: vlr_tesouro
+  - name: vl_tesouro
     type: number
     title: Valor Tesouro Ano de Referência (R$)
     description: |
@@ -2277,7 +2268,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_total_atualizado
+  - name: vl_total_atualizado
     type: number
     title: Valor Total Atualizado
     description: |
@@ -2285,7 +2276,7 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_total_homologado
+  - name: vl_total_homologado
     type: number
     title: Valor Total Homologado
     description: |
