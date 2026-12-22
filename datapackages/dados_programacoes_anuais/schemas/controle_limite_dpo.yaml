@@ -1,0 +1,45 @@
+# Colunas de data_raw/controle_limite_dpo.csv, gerado por
+# src/programacoes_anuais.py a partir da aba anexo_DPO de
+# controle_limite_dpo.xlsx. `ano`, `trimestre` e `valor` são criados pelo
+# script, que passa os trimestres de colunas para linhas; as demais têm o
+# nome do cabeçalho da planilha.
+fields:
+  - name: ano
+
+  - name: Unidade Orçamentária - Código
+    target: uo_cod
+
+  - name: Unidade Orçamentária - Sigla
+    target: uo_sigla
+
+  - name: Grupo de Despesa - Código
+    target: grupo_cod
+    constraints:
+      required: true
+
+  - name: Fonte de Recurso - Código
+    target: fonte_cod
+
+  - name: Identificador de Procedência e Uso - Código
+    target: ipu_cod
+    constraints:
+      required: true
+
+  - name: Autorização
+    target: autorizacao
+
+  - name: Justificativa
+    target: justificativa
+
+  - name: Operador
+    target: operador
+
+  - name: Data
+    target: data_alteracao
+
+  - name: trimestre
+
+  - name: valor
+    target: vl_limite_dpo
+    constraints:
+      required: true

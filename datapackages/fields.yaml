@@ -173,6 +173,12 @@ fields:
     constraints:
       required: true
 
+  - name: autorizacao
+    type: string
+    title: Autorização
+    description: |
+      Origem da autorização do limite ou da sua alteração, como o decreto da DPO, uma autonomia da SPLOR ou a mensagem que a solicitou.
+
   - name: base_geografica
     type: string
     title: Base Geográfica
@@ -243,6 +249,12 @@ fields:
       .
     constraints:
       pattern: ^\d{8}-\d$
+
+  - name: data_alteracao
+    type: date
+    title: Data da Alteração
+    description: |
+      Data em que o limite foi alterado em relação ao decreto da DPO.
 
   - name: data_cadastro
     type: datetime
@@ -853,6 +865,12 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: justificativa
+    type: string
+    title: Justificativa
+    description: |
+      Justificativa da alteração do limite.
+
   - name: legislacao
     type: string
     title: Legislação
@@ -1021,6 +1039,12 @@ fields:
       Número da obra associada ao contrato/convênio de obra.
     constraints:
       pattern: '^(0|[1-9]\d{0,6})$'
+
+  - name: operador
+    type: string
+    title: Operador
+    description: |
+      Responsável pelo registro da alteração do limite.
 
   - name: processo_compra_num
     type: string
@@ -1586,6 +1610,14 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: trimestre
+    type: string
+    title: Trimestre
+    description: |
+      Trimestre de referência do limite.
+    constraints:
+      pattern: '^[1-4]$'
+
   - name: ua_acao_nome
     type: string
     title: Unidade Administrativa Responsável pela Ação
@@ -1937,6 +1969,12 @@ fields:
     constraints:
       minimum: 0
 
+  - name: vl_limite_dpo
+    type: number
+    title: Valor Limite DPO (R$)
+    description: |
+      Limite trimestral fixado no anexo da DPO para a combinação de unidade orçamentária, grupo de despesa, fonte de recurso e IPU, com as alterações registradas pela DCMEFO.
+
   - name: vl_liquidado_a_pagar
     type: number
     title: Valor Despesa Liquidada a Pagar
@@ -2189,6 +2227,12 @@ fields:
     title: Valor Previsto Inicial
     description: |
       Valor, em reais, da previsão inicial da receita.
+
+  - name: vl_programado
+    type: number
+    title: Valor Programado (R$)
+    description: |
+      Valor programado pela unidade orçamentária para o mês na programação anual da DPO.
 
   - name: vl_recebido
     type: number

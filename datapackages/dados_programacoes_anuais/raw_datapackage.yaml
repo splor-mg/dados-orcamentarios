@@ -1,0 +1,41 @@
+name: dados_programacoes_anuais
+title: Programação Anual da DPO {{year0}}
+owner_org: secretaria-de-estado-de-planejamento-e-gestao-seplag
+dpetl_load:
+  owner: splor-mg
+  repo: dados-programacoes-anuais-{{year0}}
+  level: orgs
+  visibility: public
+
+resources:
+  - name: programacao_anual
+    title: Programação anual da execução, por mês
+    type: table
+    path: data_raw/programacao_anual.csv
+    scheme: file
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: schemas/programacao_anual.yaml
+    dpetl_extract:
+      mode: cli
+      arguments:
+        - python src/programacoes_anuais.py programacao --site https://cecad365.sharepoint.com/sites/SPLOR/ --drive Documentos --folder "General/@dcmefo/{{year0}}/Programacoes Anuais" --ano {{year0}} --output datapackages/dados_programacoes_anuais/data_raw/programacao_anual.csv
+    dpetl_transform:
+      format: csv
+
+  - name: controle_limite_dpo
+    title: Limites trimestrais do anexo da DPO
+    type: table
+    path: data_raw/controle_limite_dpo.csv
+    scheme: file
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: schemas/controle_limite_dpo.yaml
+    dpetl_extract:
+      mode: cli
+      arguments:
+        - python src/programacoes_anuais.py limite --site https://cecad365.sharepoint.com/sites/SPLOR/ --drive Documentos --folder "General/@dcmefo/{{year0}}/Programacoes Anuais" --ano {{year0}} --output datapackages/dados_programacoes_anuais/data_raw/controle_limite_dpo.csv
+    dpetl_transform:
+      format: csv
