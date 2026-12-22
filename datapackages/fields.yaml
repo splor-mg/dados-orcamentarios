@@ -1,5 +1,11 @@
 fields:
 
+  - name: acao
+    type: string
+    title: Ação
+    description: |
+      Código e descrição da ação orçamentária, no formato "código - descrição" (por exemplo, "2500 - ASSESSORAMENTO E GERENCIAMENTO DE POLÍTICAS PÚBLICAS").
+
   - name: acao_cod
     type: string
     title: Ação - Código
@@ -60,6 +66,12 @@ fields:
       .
     constraints:
       maxLength: 500
+
+  - name: agrupamento
+    type: string
+    title: Agrupamento de Despesa
+    description: |
+      Agrupamento gerencial do elemento item de despesa (por exemplo, "Serviços de TIC", "Diárias e viagens", "Material de consumo"), definido pela unidade orçamentária e pelo elemento item.
 
   - name: anexo
     type: string
@@ -187,6 +199,12 @@ fields:
     description: |
       .
 
+  - name: beneficio_ao_fazer
+    type: string
+    title: Benefício ao Fazer
+    description: |
+      Benefícios esperados com a realização da despesa do cenário, informados pela unidade no Orçamento Base Zero.
+
   - name: categoria_cod
     type: string
     title: Categoria Econômica - Código
@@ -226,6 +244,14 @@ fields:
       .
     constraints:
       maxLength: 500
+
+  - name: classificacao_cenario
+    type: string
+    title: Classificação do Cenário
+    description: |
+      Classificação do cenário de despesa no Orçamento Base Zero.
+      LIMIAR: nível de serviço mínimo aceitável para garantir a execução de entregas (políticas públicas) essenciais às condições de sobrevivência do órgão.
+      INCREMENTAL: despesas que geram nível de serviço e de qualidade superiores, realizadas para melhorar os resultados ou diminuir riscos.
 
   - name: cnpj_cpf_formatado
     type: string
@@ -303,6 +329,24 @@ fields:
       pattern: '^([1-9]\d{0,5})$'
     missingValues: ['0', '9999999']
 
+  - name: deliberacao_cofin
+    type: number
+    title: Deliberação COFIN
+    description: |
+      Deliberação do Comitê de Orçamento e Finanças (COFIN) sobre o item, expressa como fator aplicado ao valor total do item (1 corresponde ao valor integral e 0 ao não atendimento).
+
+  - name: descricao_do_cenario
+    type: string
+    title: Descrição do Cenário
+    description: |
+      Descrição do cenário de despesa: o pacote de despesas e o valor agregado que ele gera.
+
+  - name: descricao_do_item
+    type: string
+    title: Descrição do Item
+    description: |
+      Descrição do item de material ou serviço da despesa prevista.
+
   - name: despesa_desc
     type: string
     title: Classificação da Despesa - Descrição
@@ -351,6 +395,12 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: elemento_item
+    type: string
+    title: Elemento Item Despesa
+    description: |
+      Código e descrição do elemento item de despesa, no formato "código - descrição" (por exemplo, "4002 - SERVICO DE TECNOLOGIA DA INFORMACAO").
+
   - name: elemento_item_cod
     type: string
     title: Elemento Item Despesa Origem - Código
@@ -381,6 +431,12 @@ fields:
     title: Estratégia de Implementação
     description: |
       .
+
+  - name: fonte
+    type: string
+    title: Fonte Recurso
+    description: |
+      Fonte de recursos informada pela unidade, com ou sem o identificador de procedência e uso (por exemplo, "10" ou "10.1" para a fonte 10 com IPU 1).
 
   - name: fonte_cod
     type: string
@@ -421,6 +477,12 @@ fields:
     description: |
       .
 
+  - name: freq_pagamento
+    type: number
+    title: Frequência de Pagamento
+    description: |
+      Número de vezes em que a despesa do item é paga no exercício (por exemplo, 12 para uma despesa mensal).
+
   - name: funcao_cod
     type: string
     title: Função - Código
@@ -447,6 +509,12 @@ fields:
       .
     constraints:
       maxLength: 500
+
+  - name: grupo
+    type: string
+    title: Grupo Despesa
+    description: |
+      Código e descrição do grupo de natureza econômica da despesa, no formato "código - descrição" (por exemplo, "3 - Outras Despesas de Custeio").
 
   - name: grupo_cod
     type: string
@@ -795,6 +863,12 @@ fields:
     constraints:
       required: true
 
+  - name: is_new
+    type: boolean
+    title: Despesa Nova
+    description: |
+      Indica se a despesa é nova, ou seja, não realizada pela unidade em exercícios anteriores.
+
   - name: itcd
     title: ITCD - Bruto
     type: boolean
@@ -956,6 +1030,18 @@ fields:
       .
     constraints:
       maxLength: 500
+
+  - name: n2
+    type: string
+    title: Unidade Administrativa - Nível 2
+    description: |
+      Unidade administrativa de nível 2 (subsecretaria ou equivalente) responsável pela despesa.
+
+  - name: n3
+    type: string
+    title: Unidade Administrativa - Nível 3
+    description: |
+      Unidade administrativa de nível 3 (superintendência ou equivalente) responsável pela despesa.
 
   - name: natureza_invest_cod
     type: string
@@ -1192,6 +1278,12 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: parecer_dcmefo
+    type: number
+    title: Parecer DCMEFO
+    description: |
+      Parecer da Diretoria Central de Monitoramento da Execução Física e Orçamentária (DCMEFO) sobre o item, expresso como fator aplicado ao valor total do item (1 corresponde ao valor integral e 0 ao não atendimento).
+
   - name: periodicidade
     type: string
     title: Periodicidade
@@ -1272,6 +1364,18 @@ fields:
     constraints:
       pattern: '^[1-9]\d{0,1}$'
 
+  - name: premissa_de_preco
+    type: string
+    title: Premissa de Preço
+    description: |
+      Premissa ou fonte adotada para definir o preço unitário do item (por exemplo, registro de preços ou valor médio de mercado).
+
+  - name: premissa_volume
+    type: string
+    title: Premissa de Volume
+    description: |
+      Premissa adotada para definir o volume do item (por exemplo, número de diárias multiplicado pelo número de servidores).
+
   - name: previsao_ano0
     type: number
     title: Previsão Ano de Referência
@@ -1320,6 +1424,27 @@ fields:
     description: |
       .
 
+  - name: prioridade_n1
+    type: integer
+    title: Prioridade - Nível 1
+    description: |
+      Ordem de prioridade do cenário definida pelo nível 1 (unidade orçamentária).
+      Todo cenário limiar tem prioridade 0 (zero).
+
+  - name: prioridade_n2
+    type: integer
+    title: Prioridade - Nível 2
+    description: |
+      Ordem de prioridade do cenário definida pelo nível 2 (subsecretaria ou equivalente).
+      Todo cenário limiar tem prioridade 0 (zero).
+
+  - name: prioridade_n3
+    type: integer
+    title: Prioridade - Nível 3
+    description: |
+      Ordem de prioridade do cenário definida pelo nível 3 (superintendência ou equivalente).
+      Todo cenário limiar tem prioridade 0 (zero).
+
   - name: produto
     type: string
     title: Produto - Descrição
@@ -1333,6 +1458,12 @@ fields:
     title: Produto - Especificação
     description: |
       .
+
+  - name: programa
+    type: string
+    title: Programa
+    description: |
+      Código e descrição do programa, no formato "código - descrição" (por exemplo, "705 - APOIO ÀS POLÍTICAS PÚBLICAS").
 
   - name: programa_cod
     type: string
@@ -1494,6 +1625,12 @@ fields:
     constraints:
       maxLength: 500
 
+  - name: risco_de_nao_fazer
+    type: string
+    title: Risco de Não Fazer
+    description: |
+      Riscos decorrentes da não realização da despesa do cenário, informados pela unidade no Orçamento Base Zero.
+
   - name: servidor_cargo
     type: string
     title: Servidor - Cargo
@@ -1553,6 +1690,12 @@ fields:
       .
     constraints:
       pattern: '^\d{1,4}$'
+
+  - name: subsigla
+    type: string
+    title: Unidade Administrativa - Sigla
+    description: |
+      Sigla da unidade administrativa de nível 2 (subsecretaria ou equivalente).
 
   - name: tabela_volume1_desc
     type: string
@@ -2291,3 +2434,21 @@ fields:
       .
     constraints:
       minimum: 0
+
+  - name: vlr_total_item
+    type: number
+    title: Valor Total do Item
+    description: |
+      Valor total previsto para o item, em reais: volume multiplicado pelo preço unitário e pela frequência de pagamento.
+
+  - name: vlr_unitario_item
+    type: number
+    title: Valor Unitário do Item
+    description: |
+      Preço unitário do item, em reais.
+
+  - name: volume
+    type: number
+    title: Volume
+    description: |
+      Quantidade prevista do item, conforme a premissa de volume.
