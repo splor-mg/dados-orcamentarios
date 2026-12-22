@@ -1,0 +1,26 @@
+name: dados_obz
+title: Orçamento Base Zero do exercício {{year1}}
+owner_org: secretaria-de-estado-de-planejamento-e-gestao-seplag
+dpetl_load:
+  owner: splor-mg
+  repo: dados-obz
+  level: orgs
+  visibility: public
+
+resources:
+  # Planilhas das unidades (<uo_cod>.xlsx) compiladas por src/obz.py.
+  # O OBZ do exercício seguinte é elaborado na pasta do ano corrente.
+  - name: obz
+    type: table
+    path: data_raw/obz.csv
+    scheme: file
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: schemas/obz.yaml
+    dpetl_extract:
+      mode: cli
+      arguments:
+        - python src/obz.py --site https://cecad365.sharepoint.com/sites/SPLOR/ --drive Documentos --folder "General/@dcmefo/{{year0}}/OBZ/bases/unidades" --ano {{year1}} --output datapackages/dados_obz/data_raw/obz.csv
+    dpetl_transform:
+      format: csv
