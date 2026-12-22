@@ -56,10 +56,11 @@ fields:
       grupo_cod: "grupo.split(' - ', 1)[0] if grupo[:1].isdigit() else ''"
       grupo_desc: "grupo.split(' - ', 1)[-1] if grupo[:1].isdigit() else grupo"
 
-  # "10.1" -> fonte_cod 10 e ipu_cod 1; "10 - Recursos do Tesouro" -> 10
+  # "10.1" -> fonte_cod 10 e ipu_cod 1; "10 - Recursos do Tesouro" -> 10;
+  # "101" (sem o ponto) -> "10.1", pois a fonte tem até 2 dígitos e o IPU 1
   - name: FONTE
     target: fonte
-    replace: {'^\s*(\d+(\.\d+)?)\s*[-–].*$': '\1'}
+    replace: {'^\s*(\d+(\.\d+)?)\s*[-–].*$': '\1', '^(\d{2})(\d)$': '\1.\2'}
     compute:
       fonte_cod: "fonte.split('.')[0]"
       ipu_cod: "fonte.split('.')[1] if '.' in fonte else ''"
@@ -135,4 +136,3 @@ fields:
     type: number
     constraints:
       minimum: 0
-      maximum: 10
