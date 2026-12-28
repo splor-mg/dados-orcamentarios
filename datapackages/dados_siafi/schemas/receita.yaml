@@ -31,16 +31,16 @@ fields:
     target: receita_cod_formatado
 
   - name: Valor Previsto Inicial
-    target: vlr_previsto_inicial
+    target: vl_previsto_inicial
 
   - name: Valor Previsto Adicional
-    target: vlr_previsto_adicional
+    target: vl_previsto_adicional
 
   - name: Valor Previsto Atualizado
-    target: vlr_previsto_atualizado
+    target: vl_previsto_atualizado
 
   - name: Valor Contabilizado
-    target: vlr_contabilizado
+    target: vl_contabilizado
 
   - name: Valor Efetivado Ajustado
-    target: vlr_efetivado_ajustado
+    target: vl_efetivado_ajustado

@@ -1,0 +1,48 @@
+# --8<-- [start:schema]
+fields:
+  - name: Ano de Exercício
+    target: ano
+# --8<-- [end:schema]
+
+# --8<-- [start:fields]
+fields:
+  - name: ano
+    type: string
+    title: Ano de Exercício
+    description: |
+      Ano de exercício do orçamento fiscal.
+    constraints:
+      required: true
+      pattern: '^[1-2]\d{3}$'
+# --8<-- [end:fields]
+
+# --8<-- [start:datapackage]
+fields:
+  - name: Ano de Exercício
+    type: string
+    title: Ano de Exercício
+    description: 'Ano de exercício do orçamento fiscal.
+
+      '
+    constraints:
+      required: true
+      pattern: ^[1-2]\d{3}$
+    target: ano
+# --8<-- [end:datapackage]
+
+# --8<-- [start:json]
+{
+  "fields": [
+    {
+      "name": "ano",
+      "type": "string",
+      "title": "Ano de Exercício",
+      "description": "Ano de exercício do orçamento fiscal.\n",
+      "constraints": {
+        "required": true,
+        "pattern": "^[1-2]\\d{3}$"
+      }
+    }
+  ]
+}
+# --8<-- [end:json]

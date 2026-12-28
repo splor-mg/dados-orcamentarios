@@ -6,7 +6,7 @@ fields:
     target: mes_cod
 
   - name: Ano Origem Folha Pagamento
-    target: ano_rp_folha
+    target: ano_origem_rp_folha
 
   - name: Unidade Orçamentária - Código
     target: uo_cod
@@ -20,14 +20,14 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/grupo_categoria.csv
       columns: {grupo_desc: grupo_desc, categoria_cod: categoria_cod, categoria_desc: categoria_desc}
-      by: {ano_rp_folha: ano}
+      by: {ano_origem_rp_folha: ano}
 
   - name: Modalidade Aplicação - Código
     target: modalidade_cod
     join:
       path: datapackages/dados_classificadores/data/modalidade.csv
       columns: {modalidade_desc: modalidade_desc}
-      by: {ano_rp_folha: ano}
+      by: {ano_origem_rp_folha: ano}
 
   - name: Identificador Orçamento - Código
     target: iag_cod
@@ -41,23 +41,23 @@ fields:
     join:
       path: datapackages/dados_classificadores/data/fonte.csv
       columns: {fonte_desc: fonte_desc}
-      by: {ano_rp_folha: ano}
+      by: {ano_origem_rp_folha: ano}
 
   - name: Procedência - Código
     target: ipu_cod
     join:
       path: datapackages/dados_classificadores/data/ipu.csv
       columns: {ipu_desc: ipu_desc}
-      by: {ano_rp_folha: ano}
+      by: {ano_origem_rp_folha: ano}
 
   - name: Valor Inscrito Folha
-    target: vlr_inscrito_folha
+    target: vl_inscrito_rpp_folha
 
   - name: Valor Anulado Folha
-    target: vlr_anulado_folha
+    target: vl_anulado_rpp_folha
 
   - name: Valor Pago Folha
-    target: vlr_pago_folha
+    target: vl_pago_rpp_folha
 
   - name: Valor Despesa Liquidada a Pagar - Folha
-    target: vlr_despesa_liquidada_pagar_folha
+    target: vl_liquidado_a_pagar_rpp_folha

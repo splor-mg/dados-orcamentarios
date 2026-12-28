@@ -31,7 +31,7 @@ SELECT
     tb_tab_natureza_invest.descricao AS natureza_invest_desc,
     CAST(tb_tab_orcamento_investimento.cod_fonte_investimento AS BIGINT) AS fonte_invest_cod,
     tb_tab_fonte_investimento.descricao AS fonte_invest_desc,
-    tb_tab_orcamento_investimento.valor_proposto AS vlr_loa_desp,
+    tb_tab_orcamento_investimento.valor_proposto AS vl_loa_desp,
     from_timestamp(CAST(tb_tab_orcamento_investimento.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_orcamento_investimento
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_acao_nova

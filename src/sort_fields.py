@@ -1,3 +1,6 @@
+"""
+Ordena os campos do `datapackages/fields.yaml` pelo nome.
+"""
 import re
 
 

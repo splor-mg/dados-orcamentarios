@@ -58,14 +58,14 @@ SELECT
     replace(regexp_replace(tb_tab_acao_nova.desc_finalidade, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS acao_finalidade,
     replace(regexp_replace(tb_tab_acao_nova.descricao, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS acao_descricao,
     replace(regexp_replace(tb_tab_acao_nova.base_legal, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS base_legal,
-    vw_vw_valores_acao.qtde_ano1 AS vlr_meta_fisica_ano0,
-    vw_vw_valores_acao.qtde_ano2 AS vlr_meta_fisica_ano1,
-    vw_vw_valores_acao.qtde_ano3 AS vlr_meta_fisica_ano2,
-    vw_vw_valores_acao.qtde_ano4 AS vlr_meta_fisica_ano3,
-    vw_vw_valores_acao.vlr_custo_ano1 AS vlr_meta_orcamentaria_ano0,
-    vw_vw_valores_acao.vlr_custo_ano2 AS vlr_meta_orcamentaria_ano1,
-    vw_vw_valores_acao.vlr_custo_ano3 AS vlr_meta_orcamentaria_ano2,
-    vw_vw_valores_acao.vlr_custo_ano4 AS vlr_meta_orcamentaria_ano3,
+    vw_vw_valores_acao.qtde_ano1 AS vl_meta_fisica_ano0,
+    vw_vw_valores_acao.qtde_ano2 AS vl_meta_fisica_ano1,
+    vw_vw_valores_acao.qtde_ano3 AS vl_meta_fisica_ano2,
+    vw_vw_valores_acao.qtde_ano4 AS vl_meta_fisica_ano3,
+    vw_vw_valores_acao.vlr_custo_ano1 AS vl_meta_orcamentaria_ano0,
+    vw_vw_valores_acao.vlr_custo_ano2 AS vl_meta_orcamentaria_ano1,
+    vw_vw_valores_acao.vlr_custo_ano3 AS vl_meta_orcamentaria_ano2,
+    vw_vw_valores_acao.vlr_custo_ano4 AS vl_meta_orcamentaria_ano3,
     from_timestamp(CAST(tb_tab_acao_nova.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_acao_nova
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_programa_nova

@@ -3,13 +3,13 @@ fields:
     target: ano
 
   - name: Valor Inscrito Folha
-    target: vlr_inscrito_folha
+    target: vl_inscrito_rpp_folha
 
   - name: Valor Anulado Folha
-    target: vlr_anulado_folha
+    target: vl_anulado_rpp_folha
 
   - name: Valor Pago Folha
-    target: vlr_pago_folha
+    target: vl_pago_rpp_folha
 
   - name: Valor Despesa Liquidada a Pagar - Folha
-    target: vlr_despesa_liquidada_pagar_folha
+    target: vl_liquidado_a_pagar_rpp_folha

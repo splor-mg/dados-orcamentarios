@@ -79,14 +79,14 @@ fields:
     target: documento_aprovacao_cota
 
   - name: Valor Cota Aprovada
-    target: vlr_cota_aprovada
+    target: vl_cota_aprovada
 
   - name: Valor Cota Cancelada
-    target: vlr_cota_cancelada
+    target: vl_cota_cancelada
     previous: false
 
   - name: Valor Anulação Cota Aprovada
-    target: vlr_cota_anulada
+    target: vl_cota_anulada
 
   - name: Valor Cota Aprovada Líquida
-    target: vlr_cota_aprovada_liquida
+    target: vl_cota_aprovada_liquida

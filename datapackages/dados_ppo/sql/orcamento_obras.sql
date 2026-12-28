@@ -45,8 +45,8 @@ SELECT
     tb_tab_unidade_medida_obra.descricao AS unidade_medida,
     tb_tab_regiao.descricao AS regiao_geografica_intermediaria_desc,
     tb_tab_municipio.descricao AS municipio_desc,
-    tb_tab_municipio_detalhamento_obra.valor_tesouro AS vlr_tesouro,
-    tb_tab_municipio_detalhamento_obra.valor_outros AS vlr_outros,
+    tb_tab_municipio_detalhamento_obra.valor_tesouro AS vl_tesouro,
+    tb_tab_municipio_detalhamento_obra.valor_outros AS vl_outros,
     from_timestamp(CAST(tb_tab_municipio_detalhamento_obra.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_municipio_detalhamento_obra
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_detalhamento_obra

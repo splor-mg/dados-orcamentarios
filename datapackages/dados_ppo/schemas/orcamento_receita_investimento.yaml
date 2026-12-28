@@ -11,6 +11,6 @@ fields:
 
   - name: fonte_invest_desc
 
-  - name: vlr_loa_rec_invest
+  - name: vl_loa_rec_invest
 
   - name: data_cadastro

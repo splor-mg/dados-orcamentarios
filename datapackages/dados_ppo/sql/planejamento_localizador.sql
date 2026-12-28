@@ -46,14 +46,14 @@ SELECT
     replace(regexp_replace(tb_tab_projeto_estrategico.descricao, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS projeto_estrategico,
     tb_tab_regiao.descricao AS regiao_geografica_intermediaria_desc,
     tb_tab_municipio.descricao AS municipio_desc,
-    tb_tab_localizador_nova.locqtdano1 AS vlr_meta_fisica_ano0,
-    tb_tab_localizador_nova.locqtdano2 AS vlr_meta_fisica_ano1,
-    tb_tab_localizador_nova.locqtdano3 AS vlr_meta_fisica_ano2,
-    tb_tab_localizador_nova.locqtdano4 AS vlr_meta_fisica_ano3,
-    tb_tab_localizador_nova.locvlrcustoano1 AS vlr_meta_orcamentaria_ano0,
-    tb_tab_localizador_nova.locvlrcustoano2 AS vlr_meta_orcamentaria_ano1,
-    tb_tab_localizador_nova.locvlrcustoano3 AS vlr_meta_orcamentaria_ano2,
-    tb_tab_localizador_nova.locvlrcustoano4 AS vlr_meta_orcamentaria_ano3,
+    tb_tab_localizador_nova.locqtdano1 AS vl_meta_fisica_ano0,
+    tb_tab_localizador_nova.locqtdano2 AS vl_meta_fisica_ano1,
+    tb_tab_localizador_nova.locqtdano3 AS vl_meta_fisica_ano2,
+    tb_tab_localizador_nova.locqtdano4 AS vl_meta_fisica_ano3,
+    tb_tab_localizador_nova.locvlrcustoano1 AS vl_meta_orcamentaria_ano0,
+    tb_tab_localizador_nova.locvlrcustoano2 AS vl_meta_orcamentaria_ano1,
+    tb_tab_localizador_nova.locvlrcustoano3 AS vl_meta_orcamentaria_ano2,
+    tb_tab_localizador_nova.locvlrcustoano4 AS vl_meta_orcamentaria_ano3,
     from_timestamp(CAST(tb_tab_localizador_nova.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_localizador_nova
 JOIN db_dlseplag_prod_ppo_staging.tb_tab_acao_nova

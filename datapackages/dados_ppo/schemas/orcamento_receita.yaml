@@ -21,8 +21,8 @@ fields:
 
   - name: metodologia
 
-  - name: vlr_ldo_rec
+  - name: vl_ldo_rec
 
-  - name: vlr_loa_rec
+  - name: vl_loa_rec
 
   - name: data_cadastro

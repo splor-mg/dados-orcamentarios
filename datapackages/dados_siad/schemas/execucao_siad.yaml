@@ -64,16 +64,16 @@ fields:
     target: quantidade_empenhada
 
   - name: Valor Despesa Empenhada
-    target: vlr_empenhado
+    target: vl_empenhado
 
   - name: Qtde Despesa Liquidada
     target: quantidade_liquidada
 
   - name: Valor Despesa Liquidada
-    target: vlr_liquidado
+    target: vl_liquidado
 
   - name: Número Contrato
-    target: num_contrato
+    target: contrato_num
 
   - name: Descrição Tipo Contrato
     target: tipo_contrato_desc

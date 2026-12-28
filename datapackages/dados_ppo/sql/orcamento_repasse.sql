@@ -24,7 +24,7 @@ SELECT
     tb_tab_fonte.descricao AS fonte_desc,
     CAST(tb_tab_repasse_recurso.cod_ipu AS BIGINT) AS ipu_cod,
     tb_tab_ipu.descricao AS ipu_desc,
-    tb_tab_repasse_recurso.valor AS vlr_repasse,
+    tb_tab_repasse_recurso.valor AS vl_repasse,
     from_timestamp(CAST(tb_tab_repasse_recurso.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_repasse_recurso
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_unidade_orcamentaria uo_financiadora

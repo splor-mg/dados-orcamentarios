@@ -55,10 +55,10 @@ SELECT
     replace(regexp_replace(tb_tab_programa_nova.objetivo, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS programa_objetivo,
     replace(regexp_replace(tb_tab_programa_nova.justificativa_programa, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS programa_justificativa,
     replace(regexp_replace(tb_tab_causa.descricao, '[\\x00-\\x1f]', ' '), unhex('C2A0'), ' ') AS causas,
-    vw_vw_valores_programa.vlr_custo_ano1 AS vlr_meta_orcamentaria_ano0,
-    vw_vw_valores_programa.vlr_custo_ano2 AS vlr_meta_orcamentaria_ano1,
-    vw_vw_valores_programa.vlr_custo_ano3 AS vlr_meta_orcamentaria_ano2,
-    vw_vw_valores_programa.vlr_custo_ano4 AS vlr_meta_orcamentaria_ano3,
+    vw_vw_valores_programa.vlr_custo_ano1 AS vl_meta_orcamentaria_ano0,
+    vw_vw_valores_programa.vlr_custo_ano2 AS vl_meta_orcamentaria_ano1,
+    vw_vw_valores_programa.vlr_custo_ano3 AS vl_meta_orcamentaria_ano2,
+    vw_vw_valores_programa.vlr_custo_ano4 AS vl_meta_orcamentaria_ano3,
     from_timestamp(CAST(tb_tab_programa_nova.data_cadastro AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS data_cadastro
 FROM db_dlseplag_prod_ppo_staging.tb_tab_programa_nova
 LEFT JOIN db_dlseplag_prod_ppo_staging.tb_tab_unidade_orcamentaria
