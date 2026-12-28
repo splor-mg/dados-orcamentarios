@@ -2426,13 +2426,13 @@ fields:
     constraints:
       minimum: 0
 
-  - name: vlr_total_item
+  - name: vl_total_item
     type: number
     title: Valor Total do Item
     description: |
       Valor total previsto para o item, em reais: volume multiplicado pelo preço unitário e pela frequência de pagamento.
 
-  - name: vlr_unitario_item
+  - name: vl_unitario_item
     type: number
     title: Valor Unitário do Item
     description: |

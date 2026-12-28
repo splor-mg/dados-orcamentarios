@@ -86,7 +86,7 @@ fields:
     target: premissa_de_preco
 
   - name: PREÇO UNITÁRIO
-    target: vlr_unitario_item
+    target: vl_unitario_item
     type: number
 
   - name: FREQUÊNCIA PAGAMENTO
@@ -94,7 +94,7 @@ fields:
     type: number
 
   - name: VALOR TOTAL ITEM
-    target: vlr_total_item
+    target: vl_total_item
     type: number
     constraints:
       required: true
