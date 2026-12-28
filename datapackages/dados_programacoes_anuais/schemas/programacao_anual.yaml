@@ -1,0 +1,47 @@
+# Colunas de data_raw/programacao_anual.csv, compilado por
+# src/programacoes_anuais.py a partir das planilhas <uo_cod>.xlsx das
+# unidades. `ano`, `mes_cod` e `valor` são criados pelo script, que passa os
+# meses (janeiro a dezembro) de colunas para linhas; as demais têm o nome do
+# cabeçalho da planilha.
+#
+# A validação do extract é feita sobre o dado bruto, já com as restrições
+# do fields.yaml.
+fields:
+  - name: ano
+
+  - name: UO
+    target: uo_cod
+
+  - name: AÇÃO
+    target: acao_cod
+    constraints:
+      required: true
+
+  - name: GRUPO
+    target: grupo_cod
+    constraints:
+      required: true
+
+  - name: IAG
+    target: iag_cod
+
+  - name: FONTE
+    target: fonte_cod
+
+  - name: IPU
+    target: ipu_cod
+    constraints:
+      required: true
+
+  - name: Elem. Item
+    target: elemento_item_cod
+    constraints:
+      required: true
+
+  - name: mes_cod
+    description: Mês de referência da programação.
+
+  - name: valor
+    target: vl_programado
+    constraints:
+      required: true
