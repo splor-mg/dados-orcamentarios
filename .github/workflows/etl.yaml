@@ -13,6 +13,7 @@ on:
           - dados_aux_contratos
           - dados_check_siafi
           - dados_classificadores
+          - dados_obz
           - dados_ppo
           - dados_siad
           - dados_siafi
